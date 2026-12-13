@@ -2,6 +2,8 @@
 
 A Jira app for the US R&D tax credit, built on Atlassian Forge for Codegeist 2026.
 
+**Demo video (4:25):** [youtu.be/csCTVGyqG3o](https://youtu.be/csCTVGyqG3o)
+
 ## The problem
 
 **The US R&D tax credit cost an estimated [$36.06 billion](https://home.treasury.gov/system/files/131/Tax-Expenditures-FY2027.pdf) in fiscal 2025, and when the proof behind a claim is rebuilt from memory years later, it can fail in court.**
