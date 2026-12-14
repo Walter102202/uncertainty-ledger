@@ -2,6 +2,8 @@
 
 How Uncertainty Ledger is built, and why. This describes the code in [`app/`](../app/), which matches the deployed production version 2.3.0. Paths below are relative to `app/`.
 
+![How it works: Forge end to end. The model reads the epic and quotes it, code checks every quote, and plain code does the arithmetic.](images/how-it-works.jpg)
+
 ## Layers
 
 The rules are plain TypeScript that knows nothing about Forge. Forge is reached only through ports, so every use case runs in tests against in-memory fakes.
