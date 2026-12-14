@@ -1,0 +1,87 @@
+{
+  "id": "adv-03",
+  "company": "Orchard Lane Software Inc. (Madison, Wisconsin) sells FieldMap, a mobile app that crop scouts use offline to record field observations on a map. Engineering is in Madison.",
+  "product_releases": [
+    {"version": "5.0", "released": "2025-08-11", "notes": "pest and disease library, photo notes"},
+    {"version": "5.2", "released": "2026-07-27", "notes": "large co-op accounts: offline maps for 50,000+ fields"}
+  ],
+  "epic": {
+    "key": "FM-300",
+    "summary": "Offline map sync for 50k-field accounts",
+    "description": "Two co-ops signing for 5.2 have 50k+ field boundaries each. Initial sync on a phone takes 45+ minutes and often fails on rural connections. Scouts need a usable map of their assigned area in under 3 minutes on a 3G connection, with the rest syncing in the background.",
+    "issue_type": "Epic",
+    "labels": ["sync", "mobile"],
+    "components": ["Mobile", "Sync"],
+    "status": "Done",
+    "created": "2026-03-02",
+    "resolved": "2026-07-10",
+    "fix_versions": ["5.2"]
+  },
+  "issues": [
+    {
+      "key": "FM-301",
+      "issue_type": "Task",
+      "summary": "Measure sync on the largest account",
+      "description": "Full sync of the Prairie Grain Co-op account on a mid-range Android phone over throttled 3G.",
+      "labels": ["sync"],
+      "components": ["Sync"],
+      "status": "Done",
+      "created": "2026-03-03",
+      "resolved": "2026-03-06",
+      "fix_versions": [],
+      "worklog_hours": 10,
+      "comments": [
+        {"author": "Grace Lindqvist (Mobile)", "created": "2026-03-06", "body": "47 min, 1.9 GB downloaded, phone ran out of storage twice before finishing."}
+      ]
+    },
+    {
+      "key": "FM-302",
+      "issue_type": "Story",
+      "summary": "New sync for big accounts",
+      "description": "Make big accounts sync fast enough for 5.2.",
+      "labels": ["sync"],
+      "components": ["Sync", "Mobile"],
+      "status": "Done",
+      "created": "2026-03-09",
+      "resolved": "2026-06-19",
+      "fix_versions": ["5.2"],
+      "worklog_hours": 162,
+      "comments": [
+        {"author": "Grace Lindqvist (Mobile)", "created": "2026-06-19", "body": "done, big accounts are fine now. merged"},
+        {"author": "Uncertainty Ledger", "created": "2026-06-22", "by_app": true, "body": "In FM-302 you wrote \"done, big accounts are fine now\". Which alternatives did you try, and how did you compare them? For example: delta sync against a server-side tile cache, simplifying field boundaries at three zoom levels, and downloading fields in order of distance from the scout, each benchmarked on the Prairie Grain Co-op account (47 min down to 2 min 40 s)."}
+      ]
+    },
+    {
+      "key": "FM-303",
+      "issue_type": "Story",
+      "summary": "Sync progress indicator",
+      "description": "Show percent synced and fields remaining. Design in Figma.",
+      "labels": [],
+      "components": ["Mobile"],
+      "status": "Done",
+      "created": "2026-05-25",
+      "resolved": "2026-06-12",
+      "fix_versions": ["5.2"],
+      "worklog_hours": 14,
+      "comments": [
+        {"author": "Tomas Reyes (Mobile)", "created": "2026-06-12", "body": "done per design"}
+      ]
+    },
+    {
+      "key": "FM-304",
+      "issue_type": "Task",
+      "summary": "Beta with Prairie Grain scouts",
+      "description": "Ship the beta build to 12 scouts and collect feedback.",
+      "labels": [],
+      "components": ["Mobile"],
+      "status": "Done",
+      "created": "2026-06-22",
+      "resolved": "2026-07-10",
+      "fix_versions": ["5.2"],
+      "worklog_hours": 12,
+      "comments": [
+        {"author": "Hugo Brandt (Customer Success)", "created": "2026-07-10", "body": "scouts happy, no complaints about sync"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "verdict": "routine",
+  "reason": "The tickets show a vendor SDK being selected (CF-703) and then used as its documentation describes: quickstart room, documented token endpoint, documented bitrate options, built-in lobby, a known-issue fix from the vendor's status page (CF-704, CF-705, CF-706, CF-707, CF-708), followed by QA and a pilot (CF-709). No technical uncertainty or alternatives evaluated appear anywhere; the R&D label and Spike types are not evidence.",
+  "evidence": [
+    {
+      "issue": "CF-704",
+      "text": "followed their React quickstart, call working between two browsers in an afternoon"
+    },
+    {
+      "issue": "CF-706",
+      "text": "Drops to audio-only + low-res video as their docs describe"
+    },
+    {
+      "issue": "CF-708",
+      "text": "Known issue on the CallBridge status page, fix is to call getUserMedia only after a user tap."
+    },
+    {
+      "issue": "CF-703",
+      "text": "Built the hello-world call from each vendor's quickstart."
+    }
+  ],
+  "tests": {
+    "permitted_purpose": {
+      "status": "not_applicable",
+      "quote": null
+    },
+    "technological": {
+      "status": "not_applicable",
+      "quote": null
+    },
+    "uncertainty": {
+      "status": "missing",
+      "quote": null
+    },
+    "experimentation": {
+      "status": "missing",
+      "quote": null
+    }
+  },
+  "issues": [
+    {
+      "key": "CF-703",
+      "role": "excluded",
+      "exclusion_reason": "Vendor evaluation and selection"
+    },
+    {
+      "key": "CF-704",
+      "role": "excluded",
+      "exclusion_reason": "Using vendor SDK as its quickstart describes"
+    },
+    {
+      "key": "CF-705",
+      "role": "excluded",
+      "exclusion_reason": "Using vendor API as its documentation describes"
+    },
+    {
+      "key": "CF-706",
+      "role": "excluded",
+      "exclusion_reason": "Enabling documented vendor options; no alternatives evaluated"
+    },
+    {
+      "key": "CF-707",
+      "role": "excluded",
+      "exclusion_reason": "Built-in vendor lobby plus cosmetic theming"
+    },
+    {
+      "key": "CF-708",
+      "role": "excluded",
+      "exclusion_reason": "Bug fix from vendor's documented known issue"
+    },
+    {
+      "key": "CF-709",
+      "role": "excluded",
+      "exclusion_reason": "Confirmatory QA and pilot testing"
+    }
+  ],
+  "questions": [],
+  "info_sought": []
+}

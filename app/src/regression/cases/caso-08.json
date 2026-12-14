@@ -1,0 +1,102 @@
+{
+  "id": "caso-08",
+  "company": "Parcelwise Inc. (Atlanta, Georgia) sells Dispatch, route-planning software for regional delivery fleets. Engineering is in Atlanta.",
+  "product_releases": [
+    {"version": "1.9", "released": "2025-11-17", "notes": "driver app proof-of-delivery photos"},
+    {"version": "2.0", "released": "2026-09-14", "notes": "large fleet support: plans up to 10,000 stops/day with time windows"}
+  ],
+  "epic": {
+    "key": "PW-1500",
+    "summary": "Planner speed for 10k-stop days",
+    "description": "2.0 is sold to two new customers with 6-10k stops/day. The current planner takes 14+ min on 5k stops and times out (15 min limit) on anything bigger. Dispatchers need a plan in under 2 minutes at 10k stops, with time windows and vehicle capacities respected.",
+    "issue_type": "Epic",
+    "labels": ["perf", "planner"],
+    "components": ["Planner"],
+    "status": "Done",
+    "created": "2026-04-06",
+    "resolved": "2026-08-28",
+    "fix_versions": ["2.0"]
+  },
+  "issues": [
+    {
+      "key": "PW-1501",
+      "issue_type": "Task",
+      "summary": "Profile planner on 5k stop dataset",
+      "description": "Use the Coastal Foods sample day (5,120 stops, 61 vehicles).",
+      "labels": ["perf"],
+      "components": ["Planner"],
+      "status": "Done",
+      "created": "2026-04-07",
+      "resolved": "2026-04-09",
+      "fix_versions": [],
+      "worklog_hours": 12,
+      "comments": [
+        {"author": "Ben Okoro (Optimization)", "created": "2026-04-09", "body": "~80% of the time is in the local search moves, distance matrix is fine."}
+      ]
+    },
+    {
+      "key": "PW-1502",
+      "issue_type": "Story",
+      "summary": "Rewrite planner core",
+      "description": "Whatever it takes to get under 2 min at 10k stops.",
+      "labels": ["perf", "planner"],
+      "components": ["Planner"],
+      "status": "Done",
+      "created": "2026-04-13",
+      "resolved": "2026-06-26",
+      "fix_versions": ["2.0"],
+      "worklog_hours": 148,
+      "comments": [
+        {"author": "Ben Okoro (Optimization)", "created": "2026-05-15", "body": "tried a few things, the obvious ones didn't help much"},
+        {"author": "Ben Okoro (Optimization)", "created": "2026-06-26", "body": "new approach in PR #2231. 5k: 14 min -> 50 s. 10k: 1m48s."},
+        {"author": "Sara Whitcombe (Eng Manager)", "created": "2026-06-26", "body": "huge"}
+      ]
+    },
+    {
+      "key": "PW-1503",
+      "issue_type": "Task",
+      "summary": "Validate plan quality vs old planner",
+      "description": "Make sure we didn't trade quality for speed.",
+      "labels": ["planner"],
+      "components": ["Planner"],
+      "status": "Done",
+      "created": "2026-06-29",
+      "resolved": "2026-07-10",
+      "fix_versions": ["2.0"],
+      "worklog_hours": 16,
+      "comments": [
+        {"author": "Ben Okoro (Optimization)", "created": "2026-07-10", "body": "on Q1 customer data total route km within 1% of the old planner, no time window violations. looks good"}
+      ]
+    },
+    {
+      "key": "PW-1504",
+      "issue_type": "Bug",
+      "summary": "Planner ignores capacity on multi-depot plans",
+      "description": "Vehicles from depot 2 get loaded over capacity.",
+      "labels": ["planner"],
+      "components": ["Planner"],
+      "status": "Done",
+      "created": "2026-07-13",
+      "resolved": "2026-07-15",
+      "fix_versions": ["2.0"],
+      "worklog_hours": 9,
+      "comments": [
+        {"author": "Ben Okoro (Optimization)", "created": "2026-07-15", "body": "missing check after the rewrite, fixed + test"}
+      ]
+    },
+    {
+      "key": "PW-1505",
+      "issue_type": "Task",
+      "summary": "Planner progress bar in dispatch UI",
+      "description": "Show % done while the plan runs.",
+      "labels": [],
+      "components": ["Web"],
+      "status": "Done",
+      "created": "2026-07-20",
+      "resolved": "2026-07-24",
+      "fix_versions": ["2.0"],
+      "worklog_hours": 7,
+      "comments": []
+    }
+  ]
+}

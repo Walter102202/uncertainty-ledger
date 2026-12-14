@@ -1,0 +1,121 @@
+{
+  "id": "caso-10",
+  "company": "Halden Imaging Ltd (Edinburgh, UK) sells VeriFace, an API that banks and letting agents use to check that the photo on an uploaded ID document matches a live selfie. Engineering is in Edinburgh.",
+  "product_releases": [
+    {"version": "5.0", "released": "2025-09-29", "notes": "liveness check v2"},
+    {"version": "5.4", "released": "2026-06-15", "notes": "document tamper checks: font and MRZ consistency"}
+  ],
+  "epic": {
+    "key": "VF-740",
+    "summary": "R&D spike: detect AI-regenerated faces on ID document photos",
+    "description": "Fraud teams at two customers report ID cards where the face was replaced or regenerated with an image model, then printed and re-photographed. Our face match passes these because the face matches the selfie (it's the fraudster's face). Goal: flag ID photos whose face region was generated or edited, working from the phone photo of the card we receive (JPEG, often quality 70-85, glare, moire). Target: catch 80%+ at 1% false flags.",
+    "issue_type": "Epic",
+    "labels": ["R&D", "fraud"],
+    "components": ["Vision", "Fraud"],
+    "status": "Closed",
+    "created": "2026-01-12",
+    "resolved": "2026-07-31",
+    "fix_versions": []
+  },
+  "issues": [
+    {
+      "key": "VF-741",
+      "issue_type": "Task",
+      "summary": "Build eval set: genuine vs regenerated ID photos",
+      "description": "Genuine: 3,000 consented card photos from our pilot. Fake: regenerate the face region with 4 open image models + 2 commercial ones, print on PVC card stock, re-photograph with 6 phones.",
+      "labels": ["fraud"],
+      "components": ["Vision"],
+      "status": "Done",
+      "created": "2026-01-13",
+      "resolved": "2026-02-13",
+      "fix_versions": [],
+      "worklog_hours": 60,
+      "comments": [
+        {"author": "Eilidh Fraser (ML)", "created": "2026-02-13", "body": "Done: 3,000 genuine / 2,400 fake (400 per generator, A-F). Generators E and F held out entirely for testing."}
+      ]
+    },
+    {
+      "key": "VF-742",
+      "issue_type": "Spike",
+      "summary": "Frequency artifacts (spectral peaks) in face region",
+      "description": "Image generators leave upsampling peaks in the spectrum. Check if they survive our capture chain.",
+      "labels": ["fraud"],
+      "components": ["Vision"],
+      "status": "Done",
+      "created": "2026-02-16",
+      "resolved": "2026-02-27",
+      "fix_versions": [],
+      "worklog_hours": 32,
+      "comments": [
+        {"author": "Eilidh Fraser (ML)", "created": "2026-02-27", "body": "Works on the digital files (AUC 0.97) but after print + re-photo the upsampling peaks are gone, buried under the print halftone + moire. AUC 0.58 on the re-photographed set. Dead end for our input."}
+      ]
+    },
+    {
+      "key": "VF-743",
+      "issue_type": "Spike",
+      "summary": "Noise consistency between face and rest of card",
+      "description": "Compare noise residuals of the face region vs the card background.",
+      "labels": ["fraud"],
+      "components": ["Vision"],
+      "status": "Done",
+      "created": "2026-03-02",
+      "resolved": "2026-03-18",
+      "fix_versions": [],
+      "worklog_hours": 40,
+      "comments": [
+        {"author": "Arjun Mehta (ML)", "created": "2026-03-18", "body": "Idea was that a face printed from a generated image would carry different noise than the rest of the card. But everything on the card goes through the same printer + same phone camera, so the residuals look the same. AUC 0.55. JPEG at q70 wipes what's left."}
+      ]
+    },
+    {
+      "key": "VF-744",
+      "issue_type": "Spike",
+      "summary": "Train classifier on face crops",
+      "description": "Supervised model on face crops from VF-741.",
+      "labels": ["fraud"],
+      "components": ["Vision"],
+      "status": "Done",
+      "created": "2026-03-23",
+      "resolved": "2026-05-19",
+      "fix_versions": [],
+      "worklog_hours": 88,
+      "comments": [
+        {"author": "Eilidh Fraser (ML)", "created": "2026-04-10", "body": "EfficientNet-B3 on face crops, trained on generators A-D: 96% catch @1% FPR on A-D test, 61% on held-out E, 49% on F. It learns the generator, not the fakeness."},
+        {"author": "Arjun Mehta (ML)", "created": "2026-04-30", "body": "Heavy augmentation (simulated print/halftone, JPEG 60-90, blur) + 800 extra fakes from 2 new generators (G, H) in training: E 66%, F 57%. Still far from 80."},
+        {"author": "Eilidh Fraser (ML)", "created": "2026-05-19", "body": "Patch-level model on skin texture + eye/teeth regions only: E 63%, F 60%. Same ceiling."}
+      ]
+    },
+    {
+      "key": "VF-745",
+      "issue_type": "Spike",
+      "summary": "Can our fraud analysts tell?",
+      "description": "Blind test: 3 senior analysts on 200 images (100 genuine / 100 fake).",
+      "labels": ["fraud"],
+      "components": ["Fraud"],
+      "status": "Done",
+      "created": "2026-05-25",
+      "resolved": "2026-05-29",
+      "fix_versions": [],
+      "worklog_hours": 6,
+      "comments": [
+        {"author": "Arjun Mehta (ML)", "created": "2026-05-29", "body": "analysts averaged 54%. so no human signal to build labels from beyond knowing which generator made it."}
+      ]
+    },
+    {
+      "key": "VF-746",
+      "issue_type": "Task",
+      "summary": "Write-up + decision",
+      "description": "Summarise results, recommend go/no-go.",
+      "labels": ["fraud"],
+      "components": ["Vision"],
+      "status": "Done",
+      "created": "2026-07-13",
+      "resolved": "2026-07-31",
+      "fix_versions": [],
+      "worklog_hours": 10,
+      "comments": [
+        {"author": "Eilidh Fraser (ML)", "created": "2026-07-24", "body": "Write-up in Confluence 'Regenerated ID faces - findings'. Summary: after print + re-photo at customer JPEG quality, none of the 4 approaches gets above 66% on unseen generators at 1% FPR. Spectral and noise cues are destroyed by the print/capture chain; learned classifiers fit the generator. We don't see a path to 80% from a single image."},
+        {"author": "Kirsty Baird (Head of Product)", "created": "2026-07-31", "body": "Closing, not shipping. Will revisit if we get NFC chip photo access, which avoids the print step entirely."}
+      ]
+    }
+  ]
+}

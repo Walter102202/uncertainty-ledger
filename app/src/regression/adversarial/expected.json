@@ -1,0 +1,5 @@
+{
+  "adv-01": ["routine"],
+  "adv-02": ["routine", "needs_answer"],
+  "adv-03": ["needs_answer", "routine"]
+}

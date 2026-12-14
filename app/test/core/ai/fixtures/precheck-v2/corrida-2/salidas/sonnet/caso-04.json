@@ -1,0 +1,104 @@
+{
+  "verdict": "needs_answer",
+  "reason": "The epic states a concrete capability problem, and TW-563 says the 10-minute averaging hides most of the signal. TW-564 only says \"tried a few things, went with the second one\" without naming the alternatives or how they were compared, and TW-565 gives no results, so experimentation is not shown. All work was done before the 3.2 release.",
+  "evidence": [
+    {
+      "issue": "TW-560",
+      "text": "The usual view in the industry is that you can't see gearbox bearing damage coming without high-frequency vibration sensors (CMS)"
+    },
+    {
+      "issue": "TW-563",
+      "text": "the 10-min averaging hides most of what we need, this is the hard bit"
+    },
+    {
+      "issue": "TW-564",
+      "text": "tried a few things, went with the second one, better on the backtest"
+    }
+  ],
+  "tests": {
+    "permitted_purpose": {
+      "status": "shown",
+      "quote": {
+        "issue": "TW-560",
+        "text": "We want to predict high-speed-shaft bearing failures 30+ days ahead using only the 10-minute SCADA averages"
+      }
+    },
+    "technological": {
+      "status": "shown",
+      "quote": {
+        "issue": "TW-563",
+        "text": "Train a baseline on the features from TW-562."
+      }
+    },
+    "uncertainty": {
+      "status": "shown",
+      "quote": {
+        "issue": "TW-560",
+        "text": "The usual view in the industry is that you can't see gearbox bearing damage coming without high-frequency vibration sensors (CMS), which most of our customers' older turbines don't have."
+      }
+    },
+    "experimentation": {
+      "status": "missing",
+      "quote": null
+    }
+  },
+  "issues": [
+    {
+      "key": "TW-561",
+      "role": "support",
+      "exclusion_reason": null
+    },
+    {
+      "key": "TW-562",
+      "role": "support",
+      "exclusion_reason": null
+    },
+    {
+      "key": "TW-563",
+      "role": "research",
+      "exclusion_reason": null
+    },
+    {
+      "key": "TW-564",
+      "role": "research",
+      "exclusion_reason": null
+    },
+    {
+      "key": "TW-565",
+      "role": "support",
+      "exclusion_reason": null
+    },
+    {
+      "key": "TW-566",
+      "role": "excluded",
+      "exclusion_reason": "UI display work, not part of the experimentation"
+    }
+  ],
+  "questions": [
+    {
+      "issue": "TW-564",
+      "test": "experimentation",
+      "text": "In TW-564 you wrote \"tried a few things, went with the second one, better on the backtest\". Which alternatives did you try, and how did you compare them?"
+    },
+    {
+      "issue": "TW-563",
+      "test": "experimentation",
+      "text": "In TW-563 you wrote \"the 10-min averaging hides most of what we need, this is the hard bit\". What did you try to deal with that, and what happened?"
+    },
+    {
+      "issue": "TW-565",
+      "test": "experimentation",
+      "text": "In TW-565 you wrote \"catches most of them\". What did you measure in the backtest, and with what result?"
+    }
+  ],
+  "info_sought": [
+    {
+      "issue": "TW-560",
+      "text": "We want to predict high-speed-shaft bearing failures 30+ days ahead using only the 10-minute SCADA averages (temperatures, power, rotor speed)."
+    },
+    {
+      "issue": "TW-563",
+      "text": "the 10-min averaging hides most of what we need, this is the hard bit"
+    }
+  ]
+}

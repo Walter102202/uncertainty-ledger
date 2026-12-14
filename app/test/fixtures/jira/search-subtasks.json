@@ -1,0 +1,94 @@
+{
+  "_origin": "Armado a mano con el ejemplo de POST /rest/api/3/search/jql de la documentación REST v3 (2026-12-08). Reemplazar por la respuesta real del sitio demo.",
+  "isLast": true,
+  "issues": [
+    {
+      "expand": "",
+      "id": "10005",
+      "self": "https://your-domain.atlassian.net/rest/api/3/issue/10005",
+      "key": "DEMO-5",
+      "properties": {},
+      "fields": {
+        "summary": "Benchmark harness",
+        "description": {
+          "type": "doc",
+          "version": 1,
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Repeatable runs at 5k and 10k stops."
+                }
+              ]
+            }
+          ]
+        },
+        "issuetype": {
+          "self": "https://your-domain.atlassian.net/rest/api/3/issuetype/10003",
+          "id": "10003",
+          "description": "",
+          "iconUrl": "https://your-domain.atlassian.net/",
+          "name": "Subtask",
+          "subtask": true,
+          "hierarchyLevel": -1
+        },
+        "project": {
+          "self": "https://your-domain.atlassian.net/rest/api/3/project/10000",
+          "id": "10000",
+          "key": "DEMO",
+          "name": "Demo",
+          "projectTypeKey": "software",
+          "simplified": false
+        },
+        "status": {
+          "self": "https://your-domain.atlassian.net/rest/api/3/status/1",
+          "description": "",
+          "iconUrl": "https://your-domain.atlassian.net/",
+          "name": "Done",
+          "id": "1",
+          "statusCategory": {
+            "self": "https://your-domain.atlassian.net/rest/api/3/statuscategory/2",
+            "id": 2,
+            "key": "done",
+            "colorName": "blue-gray",
+            "name": "Done"
+          }
+        },
+        "labels": [],
+        "components": [],
+        "created": "2026-04-15T09:00:00.000-0300",
+        "resolutiondate": "2026-04-16T17:00:00.000-0300",
+        "fixVersions": [],
+        "assignee": {
+          "self": "https://your-domain.atlassian.net/rest/api/3/user?accountId=5b10a2844c20165700ede21g",
+          "accountId": "5b10a2844c20165700ede21g",
+          "displayName": "Mia Krystof",
+          "active": true,
+          "timeZone": "America/Santiago",
+          "accountType": "atlassian"
+        },
+        "security": null,
+        "parent": {
+          "id": "10002",
+          "key": "DEMO-2",
+          "self": "https://your-domain.atlassian.net/rest/api/3/issue/10002",
+          "fields": {
+            "summary": "Rewrite planner core",
+            "issuetype": {
+              "self": "https://your-domain.atlassian.net/rest/api/3/issuetype/10001",
+              "id": "10001",
+              "description": "",
+              "iconUrl": "https://your-domain.atlassian.net/",
+              "name": "Story",
+              "subtask": false,
+              "hierarchyLevel": 0
+            }
+          }
+        },
+        "subtasks": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "id": "caso-02",
+  "company": "Wavelength Health Inc. (Raleigh, North Carolina) sells ClinicFlow, a scheduling and patient intake SaaS for outpatient physical-therapy clinics. Engineering is in Raleigh.",
+  "product_releases": [
+    {"version": "5.1", "released": "2025-12-08", "notes": "online intake forms"},
+    {"version": "5.2", "released": "2026-04-20", "notes": "video visits (telehealth) for all plans"}
+  ],
+  "epic": {
+    "key": "CF-702",
+    "summary": "Telehealth video visits - R&D and prototype",
+    "description": "Clinics keep asking for video visits so they can stop using a separate app. Research the best way to add real-time video into ClinicFlow, prototype it and take it to GA in 5.2. Needs to work on patients' phones on bad connections. HIPAA BAA required.",
+    "issue_type": "Epic",
+    "labels": ["R&D", "telehealth"],
+    "components": ["Video", "Web"],
+    "status": "Done",
+    "created": "2026-01-12",
+    "resolved": "2026-04-17",
+    "fix_versions": ["5.2"]
+  },
+  "issues": [
+    {
+      "key": "CF-703",
+      "issue_type": "Spike",
+      "summary": "Compare video SDK vendors",
+      "description": "Shortlist: Meetwire, CallBridge, Vyra. Criteria: BAA, price per participant-minute, React SDK, mobile web support, waiting room, recording off by default.",
+      "labels": ["R&D"],
+      "components": ["Video"],
+      "status": "Done",
+      "created": "2026-01-13",
+      "resolved": "2026-01-23",
+      "fix_versions": [],
+      "worklog_hours": 22,
+      "comments": [
+        {"author": "Tomas Reyes (Frontend)", "created": "2026-01-20", "body": "Built the hello-world call from each vendor's quickstart. Meetwire: no BAA under the enterprise tier. Vyra: good quality but no lobby, we'd have to build it. CallBridge: BAA on Growth plan, built-in lobby, React hooks, $0.004/participant-min."},
+        {"author": "Ama Boateng (Eng Lead)", "created": "2026-01-23", "body": "Going with CallBridge. Contract signed by legal 1/22."}
+      ]
+    },
+    {
+      "key": "CF-704",
+      "issue_type": "Story",
+      "summary": "Video visit room using CallBridge React SDK",
+      "description": "Provider and patient join a room from the appointment page. Use CallBridge <Room> component + hooks.",
+      "labels": ["telehealth"],
+      "components": ["Video", "Web"],
+      "status": "Done",
+      "created": "2026-01-26",
+      "resolved": "2026-02-13",
+      "fix_versions": ["5.2"],
+      "worklog_hours": 46,
+      "comments": [
+        {"author": "Tomas Reyes (Frontend)", "created": "2026-01-29", "body": "followed their React quickstart, call working between two browsers in an afternoon. rest is wiring to appointments + our styling"},
+        {"author": "Tomas Reyes (Frontend)", "created": "2026-02-12", "body": "PR #4410 merged"}
+      ]
+    },
+    {
+      "key": "CF-705",
+      "issue_type": "Task",
+      "summary": "Token endpoint for CallBridge rooms",
+      "description": "Server mints short-lived room tokens. See CallBridge docs > Server-side tokens.",
+      "labels": ["telehealth"],
+      "components": ["Video"],
+      "status": "Done",
+      "created": "2026-01-27",
+      "resolved": "2026-01-30",
+      "fix_versions": ["5.2"],
+      "worklog_hours": 10,
+      "comments": [
+        {"author": "Ama Boateng (Eng Lead)", "created": "2026-01-30", "body": "per their docs, 15 min TTL, role=host for provider. done"}
+      ]
+    },
+    {
+      "key": "CF-706",
+      "issue_type": "Spike",
+      "summary": "Bad network behavior (patients on LTE / rural)",
+      "description": "Clinics say a lot of patients are in rural areas. Check what happens on bad connections.",
+      "labels": ["R&D"],
+      "components": ["Video"],
+      "status": "Done",
+      "created": "2026-02-16",
+      "resolved": "2026-02-19",
+      "fix_versions": ["5.2"],
+      "worklog_hours": 14,
+      "comments": [
+        {"author": "Tomas Reyes (Frontend)", "created": "2026-02-18", "body": "Throttled to the 'Weak 3G' profile in Chrome devtools. Video freezes for ~5s then recovers. CallBridge support pointed us to the adaptiveBitrate + simulcast options in their config docs."},
+        {"author": "Tomas Reyes (Frontend)", "created": "2026-02-19", "body": "Turned both on, re-ran the same profiles. Drops to audio-only + low-res video as their docs describe, no freezes over 1s. Good enough per Ama."}
+      ]
+    },
+    {
+      "key": "CF-707",
+      "issue_type": "Story",
+      "summary": "Waiting room using CallBridge lobby",
+      "description": "Patient waits in a lobby until the provider admits them. Use the built-in lobby with our branding.",
+      "labels": ["telehealth"],
+      "components": ["Video", "Web"],
+      "status": "Done",
+      "created": "2026-02-16",
+      "resolved": "2026-03-04",
+      "fix_versions": ["5.2"],
+      "worklog_hours": 18,
+      "comments": [
+        {"author": "Tomas Reyes (Frontend)", "created": "2026-03-03", "body": "lobby works out of the box, mostly CSS to match our theme"}
+      ]
+    },
+    {
+      "key": "CF-708",
+      "issue_type": "Bug",
+      "summary": "Safari iOS: camera permission prompt loops",
+      "description": "On iOS 17 Safari the camera permission prompt comes back after the patient taps Allow.",
+      "labels": ["telehealth"],
+      "components": ["Video"],
+      "status": "Done",
+      "created": "2026-03-09",
+      "resolved": "2026-03-10",
+      "fix_versions": ["5.2"],
+      "worklog_hours": 5,
+      "comments": [
+        {"author": "Tomas Reyes (Frontend)", "created": "2026-03-10", "body": "Known issue on the CallBridge status page, fix is to call getUserMedia only after a user tap. moved the call into the join button handler. fixed."}
+      ]
+    },
+    {
+      "key": "CF-709",
+      "issue_type": "Task",
+      "summary": "QA pass + clinic pilot (3 clinics)",
+      "description": "Run the test plan and a 2-week pilot with 3 clinics before 5.2.",
+      "labels": ["telehealth"],
+      "components": ["Video"],
+      "status": "Done",
+      "created": "2026-03-16",
+      "resolved": "2026-04-15",
+      "fix_versions": ["5.2"],
+      "worklog_hours": 24,
+      "comments": [
+        {"author": "Leah Moreno (QA)", "created": "2026-04-14", "body": "Test plan 100% pass on Chrome/Safari/Edge + iOS/Android. Pilot: 212 visits, 3 support tickets (all patient audio settings)."}
+      ]
+    }
+  ]
+}

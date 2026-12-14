@@ -1,0 +1,135 @@
+{
+  "id": "caso-09",
+  "company": "Lumacart Inc. (Denver, Colorado) sells site search for online stores as a SaaS; merchants embed its search box and results page. Engineering is in Denver.",
+  "product_releases": [
+    {"version": "1.12", "released": "2025-08-11", "notes": "facets v2"},
+    {"version": "2.0", "released": "2026-03-02", "notes": "semantic (vector) search generally available to all merchants"},
+    {"version": "2.1", "released": "2026-05-18", "notes": "fixes, synonyms admin"}
+  ],
+  "epic": {
+    "key": "LC-2210",
+    "summary": "Semantic search R&D - phase 2",
+    "description": "Phase 2 of the semantic search program after GA. Improve relevance and robustness of vector search across all merchant catalogs and languages, based on what we learn from production traffic.",
+    "issue_type": "Epic",
+    "labels": ["R&D", "semantic-search"],
+    "components": ["Search", "Indexing"],
+    "status": "Done",
+    "created": "2026-03-09",
+    "resolved": "2026-05-15",
+    "fix_versions": ["2.1"]
+  },
+  "issues": [
+    {
+      "key": "LC-2211",
+      "issue_type": "Bug",
+      "summary": "500 on queries containing emoji",
+      "description": "Merchant Pinecrest Outfitters (support #8812): queries like 'red dress' followed by a dress emoji return HTTP 500.",
+      "labels": ["semantic-search"],
+      "components": ["Search"],
+      "status": "Done",
+      "created": "2026-03-10",
+      "resolved": "2026-03-11",
+      "fix_versions": ["2.1"],
+      "worklog_hours": 3,
+      "comments": [
+        {"author": "Ivy Tran (Search)", "created": "2026-03-11", "body": "tokenizer returns an empty list for emoji-only tokens and the embedder throws on empty input. guard + test. Pinecrest confirmed fixed."}
+      ]
+    },
+    {
+      "key": "LC-2212",
+      "issue_type": "Bug",
+      "summary": "German stores: semantic results empty",
+      "description": "3 DE merchants report no semantic results, keyword results fine.",
+      "labels": ["semantic-search"],
+      "components": ["Indexing"],
+      "status": "Done",
+      "created": "2026-03-12",
+      "resolved": "2026-03-13",
+      "fix_versions": ["2.1"],
+      "worklog_hours": 5,
+      "comments": [
+        {"author": "Ivy Tran (Search)", "created": "2026-03-13", "body": "indexes for those 3 tenants were created without the multilingual model flag (onboarding script default). re-created them with model=multilingual-v2. fixed."}
+      ]
+    },
+    {
+      "key": "LC-2213",
+      "issue_type": "Bug",
+      "summary": "Reindex job OOM for catalogs > 2M SKUs",
+      "description": "Nightly reindex killed for the 2 biggest merchants.",
+      "labels": ["semantic-search", "R&D"],
+      "components": ["Indexing"],
+      "status": "Done",
+      "created": "2026-03-20",
+      "resolved": "2026-03-24",
+      "fix_versions": ["2.1"],
+      "worklog_hours": 8,
+      "comments": [
+        {"author": "Mateo Silva (Indexing)", "created": "2026-03-24", "body": "job loads 10k docs per batch into the embedder. The vector store docs say max 4k per upsert anyway, we were getting retried + duplicated. set batch to 2k, memory flat at 1.1GB. done"}
+      ]
+    },
+    {
+      "key": "LC-2214",
+      "issue_type": "Task",
+      "summary": "Upgrade embedding client lib 3.1 -> 3.4",
+      "description": "3.1 is end of support in June.",
+      "labels": ["semantic-search"],
+      "components": ["Search"],
+      "status": "Done",
+      "created": "2026-04-01",
+      "resolved": "2026-04-02",
+      "fix_versions": ["2.1"],
+      "worklog_hours": 6,
+      "comments": [
+        {"author": "Mateo Silva (Indexing)", "created": "2026-04-02", "body": "followed their migration guide, renamed 2 params. tests green."}
+      ]
+    },
+    {
+      "key": "LC-2215",
+      "issue_type": "Bug",
+      "summary": "Facet counts wrong after semantic results merge",
+      "description": "Counts include products that the semantic score cutoff filtered out.",
+      "labels": ["semantic-search"],
+      "components": ["Search"],
+      "status": "Done",
+      "created": "2026-04-06",
+      "resolved": "2026-04-07",
+      "fix_versions": ["2.1"],
+      "worklog_hours": 6,
+      "comments": [
+        {"author": "Ivy Tran (Search)", "created": "2026-04-07", "body": "we computed facets before applying the score cutoff. moved it after. fixed"}
+      ]
+    },
+    {
+      "key": "LC-2216",
+      "issue_type": "Story",
+      "summary": "Synonyms admin page",
+      "description": "Merchants can add synonyms (e.g. 'tee' = 't-shirt') that we apply to both the keyword and the semantic query.",
+      "labels": ["semantic-search"],
+      "components": ["Search", "Admin"],
+      "status": "Done",
+      "created": "2026-04-13",
+      "resolved": "2026-05-08",
+      "fix_versions": ["2.1"],
+      "worklog_hours": 22,
+      "comments": [
+        {"author": "Ivy Tran (Search)", "created": "2026-05-06", "body": "uses the existing synonyms table from keyword search, just new UI + passing the expanded query to the embedder"}
+      ]
+    },
+    {
+      "key": "LC-2217",
+      "issue_type": "Bug",
+      "summary": "Price shows in USD for CAD stores in semantic results widget",
+      "description": "Reported by 2 Canadian merchants.",
+      "labels": ["semantic-search"],
+      "components": ["Widget"],
+      "status": "Done",
+      "created": "2026-05-11",
+      "resolved": "2026-05-12",
+      "fix_versions": ["2.1"],
+      "worklog_hours": 2,
+      "comments": [
+        {"author": "Mateo Silva (Indexing)", "created": "2026-05-12", "body": "widget template used the default currency. fixed"}
+      ]
+    }
+  ]
+}

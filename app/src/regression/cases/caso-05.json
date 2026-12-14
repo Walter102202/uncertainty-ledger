@@ -1,0 +1,121 @@
+{
+  "id": "caso-05",
+  "company": "Quillmesh Inc. (Seattle, Washington) sells a real-time collaborative whiteboard used by schools and companies; boards sync over WebSockets through its own gateway cluster. Engineering is in Seattle.",
+  "product_releases": [
+    {"version": "3.6", "released": "2026-01-20", "notes": "templates library"},
+    {"version": "4.0", "released": "2026-08-03", "notes": "Classroom mode: one teacher board that up to 1,000 students join at once, with live cursors"}
+  ],
+  "epic": {
+    "key": "QM-880",
+    "summary": "Gateway routing for classroom-size boards",
+    "description": "Classroom mode (4.0) means one board can have up to 1,000 live participants, and whole schools join at the top of the hour. Today the gateway routes by consistent hashing on board_id, which pins a whole board to one node. Load tests at 300 users/board already melt one node while the rest idle. Need a routing design that keeps fan-out p99 < 150ms with 1,000 users on one board and 30k joins in 2 minutes.",
+    "issue_type": "Epic",
+    "labels": ["R&D", "gateway", "classroom"],
+    "components": ["Gateway", "Realtime"],
+    "status": "Done",
+    "created": "2026-03-02",
+    "resolved": "2026-07-10",
+    "fix_versions": ["4.0"]
+  },
+  "issues": [
+    {
+      "key": "QM-881",
+      "issue_type": "Spike",
+      "summary": "Load test harness: replay school join bursts",
+      "description": "Replay the join curves from the pilot districts (Sept 2025 logs) against a 12-node staging gateway. Metrics: fan-out p99, max node CPU, reconnects.",
+      "labels": ["R&D"],
+      "components": ["Gateway"],
+      "status": "Done",
+      "created": "2026-03-03",
+      "resolved": "2026-03-13",
+      "fix_versions": [],
+      "worklog_hours": 30,
+      "comments": [
+        {"author": "Wen Liu (Infra)", "created": "2026-03-13", "body": "Harness up (k6 + our fake client). Baseline consistent hashing, 1 board x 1,000 users: hot node at 100% CPU, fan-out p99 2.4s, the other 11 nodes under 15%. 30k joins in 2 min across 400 boards: 3 nodes saturate."}
+      ]
+    },
+    {
+      "key": "QM-882",
+      "issue_type": "Spike",
+      "summary": "Try least-connections routing",
+      "description": "Route each new socket to the node with fewest connections.",
+      "labels": ["R&D"],
+      "components": ["Gateway"],
+      "status": "Done",
+      "created": "2026-03-16",
+      "resolved": "2026-03-20",
+      "fix_versions": [],
+      "worklog_hours": 16,
+      "comments": [
+        {"author": "Raul Dominguez (Backend)", "created": "2026-03-20", "body": "Least-conn spreads users nicely (max node 41% CPU) but a board's users end up on all 12 nodes, so every cursor update gets relayed node to node. Inter-node traffic x11, fan-out p99 640ms. Worse in a different way."}
+      ]
+    },
+    {
+      "key": "QM-883",
+      "issue_type": "Spike",
+      "summary": "Consistent hashing with bounded loads",
+      "description": "Algorithm from the paper: cap each node at (1+e) x average load, overflow goes to the next node on the ring.",
+      "labels": ["R&D"],
+      "components": ["Gateway"],
+      "status": "Done",
+      "created": "2026-03-23",
+      "resolved": "2026-04-08",
+      "fix_versions": [],
+      "worklog_hours": 34,
+      "comments": [
+        {"author": "Raul Dominguez (Backend)", "created": "2026-04-02", "body": "e=0.25. Fixes the multi-board burst (max node 58%). A single 1,000-user board still lands on one node because the cap applies per board assignment, not per user. p99 2.1s for that board."},
+        {"author": "Raul Dominguez (Backend)", "created": "2026-04-07", "body": "Tried assigning per user with the bound. Same problem as least-conn, the board gets spread over 9-10 nodes, p99 590ms."},
+        {"author": "Wen Liu (Infra)", "created": "2026-04-08", "body": "So: pin = hot node, spread = relay storm. we need something in between"}
+      ]
+    },
+    {
+      "key": "QM-884",
+      "issue_type": "Spike",
+      "summary": "Split big boards into sub-shards with a relay tree",
+      "description": "Board is split into k shards (k from live participant count), each shard on its own node; one node is the root and relays updates only to the shard nodes. Re-split when the count crosses thresholds.",
+      "labels": ["R&D"],
+      "components": ["Gateway", "Realtime"],
+      "status": "Done",
+      "created": "2026-04-13",
+      "resolved": "2026-05-26",
+      "fix_versions": [],
+      "worklog_hours": 58,
+      "comments": [
+        {"author": "Raul Dominguez (Backend)", "created": "2026-04-28", "body": "k = ceil(users/150). 1,000-user board -> 7 shards. p99 120ms, max node 64%."},
+        {"author": "Raul Dominguez (Backend)", "created": "2026-05-06", "body": "Problem: re-splitting during the join burst. A board goes 0 -> 900 users in 70s so we re-split 6 times, and each re-split moves users and causes reconnects. 31% of clients reconnected at least once in the burst test."},
+        {"author": "Wen Liu (Infra)", "created": "2026-05-12", "body": "Tried hysteresis on the thresholds (split at 150, merge at 90): reconnects 31% -> 18%. still bad"},
+        {"author": "Raul Dominguez (Backend)", "created": "2026-05-26", "body": "Pre-split from the class roster size (we get it from the LMS sync before class starts) and only re-split if actual > roster x 1.2. Burst test: 0.4% reconnects, p99 118ms, max node 66%. Boards with no roster fall back to hysteresis."}
+      ]
+    },
+    {
+      "key": "QM-885",
+      "issue_type": "Story",
+      "summary": "Productionize sharded routing",
+      "description": "Clean up the QM-884 branch, config flags, metrics, runbook.",
+      "labels": ["gateway"],
+      "components": ["Gateway"],
+      "status": "Done",
+      "created": "2026-06-01",
+      "resolved": "2026-06-26",
+      "fix_versions": ["4.0"],
+      "worklog_hours": 22,
+      "comments": [
+        {"author": "Wen Liu (Infra)", "created": "2026-06-26", "body": "merged behind flag, on in staging"}
+      ]
+    },
+    {
+      "key": "QM-886",
+      "issue_type": "Task",
+      "summary": "Gateway dashboards for shard count / reconnects",
+      "description": "Grafana panels for the on-call runbook.",
+      "labels": ["gateway"],
+      "components": ["Gateway"],
+      "status": "Done",
+      "created": "2026-06-15",
+      "resolved": "2026-06-19",
+      "fix_versions": ["4.0"],
+      "worklog_hours": 6,
+      "comments": []
+    }
+  ]
+}

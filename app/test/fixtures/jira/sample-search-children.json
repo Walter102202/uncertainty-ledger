@@ -1,0 +1,197 @@
+{
+  "_origin": "Armado a mano con los ejemplos de GET /rest/api/3/issue/{issueIdOrKey} y POST /rest/api/3/search/jql (properties como mapa por clave) de la documentación REST v3 (2026-12-08). Simula lo que deja createSample. Reemplazar por la respuesta real del sitio demo.",
+  "isLast": true,
+  "issues": [
+    {
+      "expand": "",
+      "id": "10031",
+      "self": "https://your-domain.atlassian.net/rest/api/3/issue/10031",
+      "key": "PW-2",
+      "properties": {
+        "ul.sample": {
+          "ref": "planner-profile"
+        }
+      },
+      "fields": {
+        "summary": "Profile planner on 5k stop dataset",
+        "description": {
+          "type": "doc",
+          "version": 1,
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Use the Coastal Foods sample day (5,120 stops, 61 vehicles)."
+                }
+              ]
+            }
+          ]
+        },
+        "issuetype": {
+          "self": "https://your-domain.atlassian.net/rest/api/3/issuetype/10041",
+          "id": "10041",
+          "description": "",
+          "iconUrl": "https://your-domain.atlassian.net/",
+          "name": "Task",
+          "subtask": false,
+          "hierarchyLevel": 0
+        },
+        "project": {
+          "self": "https://your-domain.atlassian.net/rest/api/3/project/10020",
+          "id": "10020",
+          "key": "PW",
+          "name": "Parcelwise",
+          "projectTypeKey": "software",
+          "simplified": true
+        },
+        "status": {
+          "self": "https://your-domain.atlassian.net/rest/api/3/status/10000",
+          "description": "",
+          "iconUrl": "https://your-domain.atlassian.net/",
+          "name": "To Do",
+          "id": "10000",
+          "statusCategory": {
+            "self": "https://your-domain.atlassian.net/rest/api/3/statuscategory/2",
+            "id": 2,
+            "key": "new",
+            "colorName": "blue-gray",
+            "name": "To Do"
+          }
+        },
+        "labels": [
+          "perf",
+          "ul-ref-planner-profile",
+          "ul-sample"
+        ],
+        "components": [],
+        "created": "2026-12-09T14:00:03.000+0000",
+        "resolutiondate": null,
+        "fixVersions": [],
+        "assignee": {
+          "self": "https://your-domain.atlassian.net/rest/api/3/user?accountId=5c0a1b2c3d4e5f6a7b8c9d0e",
+          "accountId": "5c0a1b2c3d4e5f6a7b8c9d0e",
+          "displayName": "Demo Admin",
+          "active": true,
+          "accountType": "atlassian"
+        },
+        "security": null,
+        "parent": {
+          "id": "10030",
+          "key": "PW-1",
+          "self": "https://your-domain.atlassian.net/rest/api/3/issue/10030",
+          "fields": {
+            "summary": "Planner speed for 10k-stop days",
+            "issuetype": {
+              "self": "https://your-domain.atlassian.net/rest/api/3/issuetype/10040",
+              "id": "10040",
+              "description": "",
+              "iconUrl": "https://your-domain.atlassian.net/",
+              "name": "Epic",
+              "subtask": false,
+              "hierarchyLevel": 1
+            }
+          }
+        },
+        "subtasks": []
+      }
+    },
+    {
+      "expand": "",
+      "id": "10032",
+      "self": "https://your-domain.atlassian.net/rest/api/3/issue/10032",
+      "key": "PW-3",
+      "properties": {
+        "ul.sample": {
+          "ref": "planner-rewrite"
+        }
+      },
+      "fields": {
+        "summary": "Rewrite planner core",
+        "description": {
+          "type": "doc",
+          "version": 1,
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Whatever it takes to get under 2 min at 10k stops."
+                }
+              ]
+            }
+          ]
+        },
+        "issuetype": {
+          "self": "https://your-domain.atlassian.net/rest/api/3/issuetype/10042",
+          "id": "10042",
+          "description": "",
+          "iconUrl": "https://your-domain.atlassian.net/",
+          "name": "Story",
+          "subtask": false,
+          "hierarchyLevel": 0
+        },
+        "project": {
+          "self": "https://your-domain.atlassian.net/rest/api/3/project/10020",
+          "id": "10020",
+          "key": "PW",
+          "name": "Parcelwise",
+          "projectTypeKey": "software",
+          "simplified": true
+        },
+        "status": {
+          "self": "https://your-domain.atlassian.net/rest/api/3/status/10000",
+          "description": "",
+          "iconUrl": "https://your-domain.atlassian.net/",
+          "name": "To Do",
+          "id": "10000",
+          "statusCategory": {
+            "self": "https://your-domain.atlassian.net/rest/api/3/statuscategory/2",
+            "id": 2,
+            "key": "new",
+            "colorName": "blue-gray",
+            "name": "To Do"
+          }
+        },
+        "labels": [
+          "perf",
+          "planner",
+          "ul-ref-planner-rewrite",
+          "ul-sample"
+        ],
+        "components": [],
+        "created": "2026-12-09T14:00:03.000+0000",
+        "resolutiondate": null,
+        "fixVersions": [],
+        "assignee": {
+          "self": "https://your-domain.atlassian.net/rest/api/3/user?accountId=5c0a1b2c3d4e5f6a7b8c9d0e",
+          "accountId": "5c0a1b2c3d4e5f6a7b8c9d0e",
+          "displayName": "Demo Admin",
+          "active": true,
+          "accountType": "atlassian"
+        },
+        "security": null,
+        "parent": {
+          "id": "10030",
+          "key": "PW-1",
+          "self": "https://your-domain.atlassian.net/rest/api/3/issue/10030",
+          "fields": {
+            "summary": "Planner speed for 10k-stop days",
+            "issuetype": {
+              "self": "https://your-domain.atlassian.net/rest/api/3/issuetype/10040",
+              "id": "10040",
+              "description": "",
+              "iconUrl": "https://your-domain.atlassian.net/",
+              "name": "Epic",
+              "subtask": false,
+              "hierarchyLevel": 1
+            }
+          }
+        },
+        "subtasks": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "_origin": "Armado a mano con el ejemplo de GET /rest/api/3/issue/{issueIdOrKey}/comment de la documentación REST v3 (2026-12-08); properties como en EntityProperty. Reemplazar por la respuesta real del sitio demo.",
+  "comments": [
+    {
+      "self": "https://your-domain.atlassian.net/rest/api/3/issue/10002/comment/10100",
+      "id": "10100",
+      "author": {
+        "self": "https://your-domain.atlassian.net/rest/api/3/user?accountId=5b10ac8d82e05b22cc7d4ef5",
+        "accountId": "5b10ac8d82e05b22cc7d4ef5",
+        "displayName": "Ben Okoro",
+        "active": true,
+        "timeZone": "America/Santiago",
+        "accountType": "atlassian"
+      },
+      "body": {
+        "type": "doc",
+        "version": 1,
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "mention",
+                "attrs": {
+                  "id": "5b109f2e9729b51b54dc274d",
+                  "text": "@Sara Whitcombe",
+                  "accessLevel": ""
+                }
+              },
+              {
+                "type": "text",
+                "text": " tried a few things, the obvious ones didn't help much:"
+              }
+            ]
+          },
+          {
+            "type": "bulletList",
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "caching the distance matrix"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "parallel 2-opt"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "codeBlock",
+            "attrs": {
+              "language": "bash"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "npm run bench -- --stops 10000\n# 9m12s"
+              }
+            ]
+          }
+        ]
+      },
+      "updateAuthor": {
+        "self": "https://your-domain.atlassian.net/rest/api/3/user?accountId=5b10ac8d82e05b22cc7d4ef5",
+        "accountId": "5b10ac8d82e05b22cc7d4ef5",
+        "displayName": "Ben Okoro",
+        "active": true,
+        "timeZone": "America/Santiago",
+        "accountType": "atlassian"
+      },
+      "created": "2026-05-15T16:40:00.000-0300",
+      "updated": "2026-05-15T16:40:00.000-0300",
+      "jsdPublic": true,
+      "properties": []
+    },
+    {
+      "self": "https://your-domain.atlassian.net/rest/api/3/issue/10002/comment/10101",
+      "id": "10101",
+      "author": {
+        "self": "https://your-domain.atlassian.net/rest/api/3/user?accountId=5b109f2e9729b51b54dc274d",
+        "accountId": "5b109f2e9729b51b54dc274d",
+        "displayName": "Sara Whitcombe",
+        "active": true,
+        "timeZone": "America/Santiago",
+        "accountType": "atlassian"
+      },
+      "body": {
+        "type": "doc",
+        "version": 1,
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Salary numbers for the team, admins only."
+              }
+            ]
+          }
+        ]
+      },
+      "updateAuthor": {
+        "self": "https://your-domain.atlassian.net/rest/api/3/user?accountId=5b109f2e9729b51b54dc274d",
+        "accountId": "5b109f2e9729b51b54dc274d",
+        "displayName": "Sara Whitcombe",
+        "active": true,
+        "timeZone": "America/Santiago",
+        "accountType": "atlassian"
+      },
+      "created": "2026-05-16T09:00:00.000-0300",
+      "updated": "2026-05-16T09:00:00.000-0300",
+      "jsdPublic": true,
+      "properties": [],
+      "visibility": {
+        "type": "role",
+        "value": "Administrators",
+        "identifier": "Administrators"
+      }
+    }
+  ],
+  "maxResults": 2,
+  "startAt": 0,
+  "total": 4
+}

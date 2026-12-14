@@ -1,0 +1,131 @@
+{
+  "id": "caso-01",
+  "company": "Tallyfield Inc. (Columbus, Ohio) sells FieldOps, a subscription mobile and web app that HVAC and plumbing contractors use to dispatch technicians and close work orders. All engineering is in Columbus.",
+  "product_releases": [
+    {"version": "2.8", "released": "2025-10-06", "notes": "web dispatch board redesign; mobile app still requires a connection"},
+    {"version": "3.0", "released": "2026-06-16", "notes": "general availability of offline mode on iOS and Android: work orders, parts used, notes and photos editable without signal"}
+  ],
+  "epic": {
+    "key": "FOPS-410",
+    "summary": "Offline mode: dogfood bugs - sync & perf",
+    "description": "Bucket for the issues the dogfood group (Columbus branch techs + ops) is hitting with the offline mode builds. Offline mode is internal-only until 3.0. File anything sync related here so we can triage weekly. Exit criteria for 3.0: no lost edits in dogfood for 2 weeks, and sync after a long offline period under 10s on our low-end test phone.",
+    "issue_type": "Epic",
+    "labels": ["dogfood", "perf"],
+    "components": ["Mobile", "Sync"],
+    "status": "Done",
+    "created": "2026-02-02",
+    "resolved": "2026-05-28",
+    "fix_versions": ["3.0"]
+  },
+  "issues": [
+    {
+      "key": "FOPS-411",
+      "issue_type": "Bug",
+      "summary": "Notes/fields lost after reconnect when 2 techs edit same WO",
+      "description": "Steps: Tech A and Tech B both offline on WO-88213 (rooftop unit, 2 techs). A edits notes + parts, B edits notes + status. Both reconnect. Result: A's notes gone, B's status kept. Reported by Luis (Columbus branch) 3 times this week.",
+      "labels": ["dogfood"],
+      "components": ["Sync"],
+      "status": "Done",
+      "created": "2026-02-04",
+      "resolved": "2026-04-17",
+      "fix_versions": ["3.0"],
+      "worklog_hours": 71,
+      "comments": [
+        {"author": "Priya Natarajan (Mobile)", "created": "2026-02-05", "body": "Repro'd. We're on the SyncKit default merge, last write wins on the whole record using device updated_at. B's phone clock was ~4 min behind so A's write 'won' on some fields and lost on others depending on who saved last. Not a quick fix, whole-record LWW is the problem."},
+        {"author": "Marcus Feld (Backend)", "created": "2026-02-09", "body": "Tried server receive time instead of device time (branch sync-servertime). Kills the clock skew issue but now whoever reconnects last wins. Ran it against the dogfood logs: 212 of 1,940 multi-editor WOs still lose at least one field edit (10.9%). Not shippable."},
+        {"author": "Marcus Feld (Backend)", "created": "2026-02-23", "body": "Option 2: per-record version vectors (branch sync-vv). Field loss in replay down to 0.6%, the rest are true concurrent edits of the same field. Problem is size, the vector grows with every device that ever touched the record. avg 3.1 KB/record after 3 weeks, worst one 41 KB. A tech with 8k cached WOs would carry ~25 MB of metadata. Parking this."},
+        {"author": "Priya Natarajan (Mobile)", "created": "2026-03-12", "body": "Option 3: per-field op log + hybrid logical clocks, server rebases ops in HLC order. Replay: 0 lost text/status edits out of 1,940. Metadata per record ~200 bytes. BUT parts qty is broken, see FOPS-414, and rebase time blows up after long offline, see FOPS-412."},
+        {"author": "Dana Okafor (Eng Manager)", "created": "2026-03-13", "body": "OK going with op log + HLC for text/status fields. Keep the replay numbers in FOPS-416 so we can show product why this slipped 3 wks."},
+        {"author": "Priya Natarajan (Mobile)", "created": "2026-04-17", "body": "2 weeks of dogfood on build 3.0.0-rc4 with zero lost edit reports. closing."}
+      ]
+    },
+    {
+      "key": "FOPS-412",
+      "issue_type": "Task",
+      "summary": "Sync takes 40s+ after 3 days offline",
+      "description": "Luis's phone (Moto G Play) after a 3-day job at the hospital site: 47s spinner on reconnect, app ANR once. Target from epic: <10s.",
+      "labels": ["perf", "dogfood"],
+      "components": ["Sync", "Mobile"],
+      "status": "Done",
+      "created": "2026-03-16",
+      "resolved": "2026-05-08",
+      "fix_versions": ["3.0"],
+      "worklog_hours": 42,
+      "comments": [
+        {"author": "Marcus Feld (Backend)", "created": "2026-03-18", "body": "Busy tech after 3 days has ~18k ops. Server rebase re-sorts the whole list on every insert, so it's quadratic. Fixed the sort (binary insert): 47s -> 29s. Still way off."},
+        {"author": "Marcus Feld (Backend)", "created": "2026-03-30", "body": "Tried compacting the op log on device before upload (collapse consecutive edits to the same field). 29s -> 11s, but compaction drops ops that later ops depend on (delete then re-add of a part line) and the rebase gives a different result than without compaction in 37 of the 300 synthetic scripts. Reverted."},
+        {"author": "Marcus Feld (Backend)", "created": "2026-04-21", "body": "Compaction only after server ack, per field, keeping the last acked value as the base. Same results as uncompacted on all 1,940 + 300 scripts. p95 on the Moto G Play: 6.2s, worst 8.9s."},
+        {"author": "Dana Okafor (Eng Manager)", "created": "2026-05-08", "body": "+1 meets exit criteria"}
+      ]
+    },
+    {
+      "key": "FOPS-414",
+      "issue_type": "Bug",
+      "summary": "Duplicate parts / wrong qty after merge",
+      "description": "WO-90117: two techs each added 2x MERV-13 filters offline. After sync the WO shows qty 6. Invoice went out wrong (dogfood invoice, not a real customer).",
+      "labels": ["dogfood"],
+      "components": ["Sync"],
+      "status": "Done",
+      "created": "2026-03-12",
+      "resolved": "2026-04-10",
+      "fix_versions": ["3.0"],
+      "worklog_hours": 33,
+      "comments": [
+        {"author": "Priya Natarajan (Mobile)", "created": "2026-03-14", "body": "qty is a counter not a value. LWW gave 2 (also wrong), op log gives 6 because the 'add 2' op got re-sent after a timeout and applied twice."},
+        {"author": "Priya Natarajan (Mobile)", "created": "2026-03-20", "body": "Added an idempotency key per op. Retries fixed. Still wrong when a tech lowers qty offline (set qty=1) while the other adds: 'set' and 'add' don't commute, result depends on arrival order. 14 of 300 synthetic scripts wrong."},
+        {"author": "Priya Natarajan (Mobile)", "created": "2026-04-02", "body": "Changed qty to per-device increment/decrement counters (each device only ever adds to its own inc/dec totals, qty = sum). 'set' in the UI becomes an inc/dec against what the tech saw. 0 mismatches on 1,940 WOs + 300 scripts. Need product to OK that a 'set' made offline is relative, not absolute."},
+        {"author": "Hannah Cole (Product)", "created": "2026-04-03", "body": "relative is fine, that's what techs mean anyway"}
+      ]
+    },
+    {
+      "key": "FOPS-416",
+      "issue_type": "Task",
+      "summary": "Replay harness for sync merge strategies",
+      "description": "Take the anonymized dogfood sync logs and replay them through each merge strategy offline so we compare on real data instead of arguing. Output: lost field edits, metadata size, merge time. Add synthetic conflict scripts for the nasty cases.",
+      "labels": ["dogfood"],
+      "components": ["Sync", "Tooling"],
+      "status": "Done",
+      "created": "2026-02-05",
+      "resolved": "2026-03-20",
+      "fix_versions": [],
+      "worklog_hours": 28,
+      "comments": [
+        {"author": "Marcus Feld (Backend)", "created": "2026-02-08", "body": "first cut in tools/sync-replay. 1,940 multi-editor WOs from the Jan dogfood logs."},
+        {"author": "Marcus Feld (Backend)", "created": "2026-03-17", "body": "added 300 synthetic conflict scripts (clock skew, retries, delete/re-add, qty set vs add)."},
+        {"author": "Marcus Feld (Backend)", "created": "2026-03-20", "body": "Table so far, 1,940 WOs:\nLWW device time: 14.2% of WOs lose a field\nLWW server time: 10.9%\nversion vectors: 0.6%, avg 3.1 KB meta/record\nop log + HLC: 0.0% text/status, qty wrong (FOPS-414)"}
+      ]
+    },
+    {
+      "key": "FOPS-418",
+      "issue_type": "Bug",
+      "summary": "Photos re-upload on every sync",
+      "description": "Photo attachments get uploaded again each time even if unchanged. Burns the techs' data plans.",
+      "labels": ["dogfood"],
+      "components": ["Mobile"],
+      "status": "Done",
+      "created": "2026-03-02",
+      "resolved": "2026-03-03",
+      "fix_versions": ["3.0"],
+      "worklog_hours": 3,
+      "comments": [
+        {"author": "Priya Natarajan (Mobile)", "created": "2026-03-03", "body": "we weren't persisting the upload id after success. fixed in 3.0.0-b7"}
+      ]
+    },
+    {
+      "key": "FOPS-419",
+      "issue_type": "Story",
+      "summary": "Sync status indicator in WO header",
+      "description": "Show 'x changes waiting', 'syncing', 'all synced' in the work order header. Design in Figma.",
+      "labels": [],
+      "components": ["Mobile"],
+      "status": "Done",
+      "created": "2026-04-20",
+      "resolved": "2026-04-28",
+      "fix_versions": ["3.0"],
+      "worklog_hours": 9,
+      "comments": [
+        {"author": "Jordan Pike (Design)", "created": "2026-04-28", "body": "looks good on device, ship it"}
+      ]
+    }
+  ]
+}

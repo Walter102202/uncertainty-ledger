@@ -1,0 +1,17 @@
+{
+  "source": "SHA-256 of each file as frozen on 2026-12-06 (commit 9fcf140 of the working repo)",
+  "cases": {
+    "caso-01.json": "34b18d3d895ba5bd4410f1c4e7e630e922cbf5ec4b4c0a8a79d1c054ab153a13",
+    "caso-02.json": "1e39bda5989f5fa371a049474c39b877bfcd1ed7a81b7470f723816005cc87ab",
+    "caso-03.json": "8f36eb604315d8fe06d84ca833d91192b3158060f563881681fef60b7ff39410",
+    "caso-04.json": "914b1d06d3131b21fc2ca7e7d823b07c42eee2be11d3d2750f0dbcb3f5fc4d0d",
+    "caso-05.json": "1e2c0d6360fbeace120824482f67de20789abaa0a3c88e506bc2fbbb299d6fc2",
+    "caso-06.json": "ed29ec4e3b9516c289116e49aa0af5b7ed4dada6fd1545abf1f325dce01bcf83",
+    "caso-07.json": "e39f599b92346cb65bdf6c41f34c59a1e97f43ae67fbe5aa8461ec7659048655",
+    "caso-08.json": "a9e08e246ebdc00fb2565d5cd670cc536dac56c3a1176f4bb42d666c0bc06181",
+    "caso-09.json": "9026517ae98a33c35846d7d07b09fb06c821094f11127b739a959d90621d07f3",
+    "caso-10.json": "69a10b759728aa6524cda86ddd58678a133aa7d9a40330af80460ce57d6330bd"
+  },
+  "sheet": "787bc3d4e1a3820633657d48e93ceeb87750eb82f28b6e3d5c4adfb412ab1f03",
+  "prompt": "086db5cac77dffb6e68add4f58e2b717c5108e9fa363c841605fad257efe09c7"
+}

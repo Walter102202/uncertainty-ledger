@@ -1,0 +1,74 @@
+{
+  "verdict": "routine",
+  "reason": "The epic is a customer onboarding delivered under a statement of work: LL-1291 and LL-1292 configure and map to Harbor's own matrix and SAP layout, LL-1293 migrates their vendor data, and LL-1295 is a standard SAML setup. LL-1294 is a known index fix and LL-1296 is branding, and no ticket records an unknown or alternatives that were tried.",
+  "evidence": [
+    {
+      "issue": "LL-1290",
+      "text": "Deliverables per SOW HF-2026-01: their 5-level approval matrix, the export file in the layout their SAP team specified, migrate their vendor master from their old AP tool, SSO."
+    },
+    {
+      "issue": "LL-1292",
+      "text": "Their SAP team wants a fixed-width file, 23 fields, spec attached (HF_AP_Interface_v3.pdf)."
+    },
+    {
+      "issue": "LL-1291",
+      "text": "it's a lookup on the cost_centers table they send us, same pattern as the existing 'department head' type"
+    },
+    {
+      "issue": "LL-1295",
+      "text": "standard SAML setup with their metadata xml, tested with 3 of their users"
+    }
+  ],
+  "tests": {
+    "permitted_purpose": {
+      "status": "not_applicable",
+      "quote": null
+    },
+    "technological": {
+      "status": "not_applicable",
+      "quote": null
+    },
+    "uncertainty": {
+      "status": "not_applicable",
+      "quote": null
+    },
+    "experimentation": {
+      "status": "not_applicable",
+      "quote": null
+    }
+  },
+  "issues": [
+    {
+      "key": "LL-1291",
+      "role": "excluded",
+      "exclusion_reason": "Adaptation: customer's approval matrix, new approver type copies an existing pattern"
+    },
+    {
+      "key": "LL-1292",
+      "role": "excluded",
+      "exclusion_reason": "Adaptation: export template in the customer's specified layout, 1:1 field mapping"
+    },
+    {
+      "key": "LL-1293",
+      "role": "excluded",
+      "exclusion_reason": "Adaptation: customer data migration with a 1:1 mapping"
+    },
+    {
+      "key": "LL-1294",
+      "role": "excluded",
+      "exclusion_reason": "Bug fix: known missing-index fix already applied for another tenant"
+    },
+    {
+      "key": "LL-1295",
+      "role": "excluded",
+      "exclusion_reason": "Standard SAML setup with the customer's metadata"
+    },
+    {
+      "key": "LL-1296",
+      "role": "excluded",
+      "exclusion_reason": "Cosmetic: customer logo and colors"
+    }
+  ],
+  "questions": [],
+  "info_sought": []
+}

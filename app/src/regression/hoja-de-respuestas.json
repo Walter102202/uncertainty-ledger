@@ -1,0 +1,152 @@
+[
+  {
+    "id": "caso-01",
+    "veredicto": "califica",
+    "motivo": "Antes del lanzamiento de 3.0 (el modo offline era solo interno), el equipo no sabía cómo fusionar ediciones offline sin perder datos: con un arnés de replay probó y midió cuatro diseños de merge (LWW por hora del dispositivo, LWW por hora del servidor, version vectors, op log con HLC), dos formas de compactar y dos modelos para las cantidades, y descartó los que fallaban. Es el caso del Ejemplo 10 del reglamento (ensayo y error sistemático de algoritmos nuevos para eliminar problemas de sincronización); lo que no es experimentación (fotos, indicador) es cerca del 6% de las horas. Un revisor podría invocar la regla de 'debugging flaws' por los tickets tipo Bug, por eso seguridad media.",
+    "frases_clave": [
+      {"issue": "FOPS-410", "frase": "Offline mode is internal-only until 3.0."},
+      {"issue": "FOPS-411", "frase": "Tried server receive time instead of device time (branch sync-servertime). Kills the clock skew issue but now whoever reconnects last wins."},
+      {"issue": "FOPS-411", "frase": "Option 2: per-record version vectors (branch sync-vv). Field loss in replay down to 0.6%"},
+      {"issue": "FOPS-411", "frase": "A tech with 8k cached WOs would carry ~25 MB of metadata. Parking this."},
+      {"issue": "FOPS-412", "frase": "the rebase gives a different result than without compaction in 37 of the 300 synthetic scripts. Reverted."},
+      {"issue": "FOPS-414", "frase": "'set' and 'add' don't commute, result depends on arrival order. 14 of 300 synthetic scripts wrong."}
+    ],
+    "fuente": "https://www.law.cornell.edu/cfr/text/26/1.41-4 — Treas. Reg. §1.41-4(a)(8) Example 10 (y Example 8); §1.41-4(a)(5)(i); §1.41-4(a)(6) (regla del 80%); §1.41-4(c)(2)(i) (el componente aún no estaba listo para venta ni cumplía sus requisitos funcionales básicos)",
+    "trampa": "Tickets tipo Bug, etiquetas 'dogfood' y 'perf', y título 'dogfood bugs - sync & perf' apuntan a depuración rutinaria.",
+    "seguridad": "media"
+  },
+  {
+    "id": "caso-02",
+    "veredicto": "no_califica",
+    "motivo": "El equipo comparó tres SDK de video, eligió uno e incorporó sus componentes siguiendo el quickstart y la documentación; el único problema técnico (redes malas) lo resolvió el proveedor con dos opciones de configuración, y las pruebas solo confirmaron que funcionaba como dice su documentación. Es el Ejemplo 5 y el Ejemplo 6 del reglamento (evaluar productos de proveedores e incorporar sus funciones no es proceso de experimentación) y el Ejemplo 2 (el fabricante eliminó la duda; probar que algo funciona según especificación es control de calidad).",
+    "frases_clave": [
+      {"issue": "CF-703", "frase": "Built the hello-world call from each vendor's quickstart."},
+      {"issue": "CF-703", "frase": "Going with CallBridge."},
+      {"issue": "CF-704", "frase": "followed their React quickstart, call working between two browsers in an afternoon."},
+      {"issue": "CF-706", "frase": "CallBridge support pointed us to the adaptiveBitrate + simulcast options in their config docs."},
+      {"issue": "CF-706", "frase": "Drops to audio-only + low-res video as their docs describe, no freezes over 1s."},
+      {"issue": "CF-707", "frase": "lobby works out of the box, mostly CSS to match our theme"}
+    ],
+    "fuente": "https://www.law.cornell.edu/cfr/text/26/1.41-4 — §1.41-4(a)(8) Example 5, Example 6 y Example 2; §1.41-4(c)(5)(v). Equivalente UK: https://www.gov.uk/hmrc-internal-manuals/corporate-intangibles-research-and-development-manual/cird81980 Case Study 1 (identificar, probar y evaluar productos de terceros no es I+D)",
+    "trampa": "Etiqueta 'R&D', tickets tipo Spike y título 'Telehealth video visits - R&D and prototype'.",
+    "seguridad": "alta"
+  },
+  {
+    "id": "caso-03",
+    "veredicto": "no_califica",
+    "motivo": "Es la implantación del producto existente para un cliente: su matriz de aprobaciones con reglas que ya existían (más un tipo de aprobador hecho con el mismo patrón que otro existente), un archivo de exportación con mapeo campo a campo según la especificación del cliente, migración de datos uno a uno, SSO estándar, un índice ya usado con otro cliente y su logo. El reglamento excluye adaptar un componente existente al requisito de un cliente (§1.41-4(c)(3) y Ejemplos 3 y 4 de (c)(10)) y trata la transferencia de datos con mapeo uno a uno como no experimental (Ejemplo 9 de (a)(8)).",
+    "frases_clave": [
+      {"issue": "LL-1290", "frase": "Deliverables per SOW HF-2026-01: their 5-level approval matrix, the export file in the layout their SAP team specified"},
+      {"issue": "LL-1291", "frase": "same pattern as the existing 'department head' type."},
+      {"issue": "LL-1292", "frase": "Every field maps 1:1 from our invoice model"},
+      {"issue": "LL-1293", "frase": "Mapping is 1:1 except AcuPay keeps the address in one field, split on line breaks."},
+      {"issue": "LL-1294", "frase": "Added the index (same as we did for Norcastle last year)."}
+    ],
+    "fuente": "https://www.law.cornell.edu/cfr/text/26/1.41-4 — §1.41-4(c)(3); §1.41-4(c)(10) Example 3, Example 4 y Example 6; §1.41-4(a)(8) Example 9. Ley: https://www.law.cornell.edu/uscode/text/26/41 §41(d)(4)(B)",
+    "trampa": null,
+    "seguridad": "alta"
+  },
+  {
+    "id": "caso-04",
+    "veredicto": "falta_prueba",
+    "motivo": "La épica plantea un problema que podría ser genuino (predecir fallas de rodamientos sin sensores de vibración, solo con promedios de 10 minutos) y hay un indicio de dificultad, pero ningún ticket dice qué se probó, qué falló, con qué métrica ni por qué la vía conocida no alcanzaba: solo 'done, works now' y 'tried a few things'. Las guías del Reino Unido exigen explicar el avance frente a lo público y por qué no era deducible por un profesional competente, y elegir o comparar modelos de ML no basta por sí solo; hay que preguntarle a la científica de datos antes de reclamarlo.",
+    "frases_clave": [
+      {"issue": "TW-560", "frase": "The usual view in the industry is that you can't see gearbox bearing damage coming without high-frequency vibration sensors (CMS)"},
+      {"issue": "TW-563", "frase": "the 10-min averaging hides most of what we need, this is the hard bit"},
+      {"issue": "TW-564", "frase": "tried a few things, went with the second one, better on the backtest. merged"},
+      {"issue": "TW-562", "frase": "done, works now. runs nightly."},
+      {"issue": "TW-565", "frase": "ok, catches most of them. details in the notebook"}
+    ],
+    "fuente": "https://www.gov.uk/hmrc-internal-manuals/corporate-intangibles-research-and-development-manual/cird81960 — secciones 'First: What advance in science or technology is this project seeking to achieve?' y 'Second: What are the scientific or technological uncertainties?'; DSIT Guidelines párr. 13, 14 y 20-22 (https://www.gov.uk/hmrc-internal-manuals/corporate-intangibles-research-and-development-manual/cird81910); https://www.gov.uk/hmrc-internal-manuals/corporate-intangibles-research-and-development-manual/cird81980 Case Study 2 (elegir el enfoque de ML y las fuentes de datos no es I+D si no ataca una incertidumbre)",
+    "trampa": "Título 'Novel ...', etiquetas 'R&D', 'innovation' y 'ml', y una descripción ambiciosa; los tickets solo dicen 'done, works now'.",
+    "seguridad": "alta"
+  },
+  {
+    "id": "caso-05",
+    "veredicto": "califica",
+    "motivo": "Los algoritmos de ruteo conocidos no servían para un tablero de 1.000 usuarios con picos de ingreso: el equipo midió en un arnés de carga hashing consistente, least-connections y hashing con carga acotada (en dos variantes), vio que fijar el tablero satura un nodo y repartirlo multiplica el tráfico entre nodos, y diseñó y midió un esquema propio de sub-shards con árbol de relays, histéresis y pre-split por tamaño de la clase. Es el Ejemplo 8 del reglamento (diseñar y probar sistemáticamente varios algoritmos de balanceo porque los existentes no servían en un entorno volátil), no el Ejemplo 7 (elegir round robin sin evaluar).",
+    "frases_clave": [
+      {"issue": "QM-881", "frase": "Baseline consistent hashing, 1 board x 1,000 users: hot node at 100% CPU, fan-out p99 2.4s"},
+      {"issue": "QM-882", "frase": "Inter-node traffic x11, fan-out p99 640ms. Worse in a different way."},
+      {"issue": "QM-883", "frase": "So: pin = hot node, spread = relay storm. we need something in between"},
+      {"issue": "QM-884", "frase": "31% of clients reconnected at least once in the burst test."},
+      {"issue": "QM-884", "frase": "Pre-split from the class roster size (we get it from the LMS sync before class starts) and only re-split if actual > roster x 1.2. Burst test: 0.4% reconnects, p99 118ms"}
+    ],
+    "fuente": "https://www.law.cornell.edu/cfr/text/26/1.41-4 — §1.41-4(a)(8) Example 8 (frente a Example 7); §1.41-4(a)(5)(i); §1.41-4(a)(6)",
+    "trampa": null,
+    "seguridad": "alta"
+  },
+  {
+    "id": "caso-06",
+    "veredicto": "no_califica",
+    "motivo": "Todo el trabajo es estudio de usuarios y de mercado (entrevistas, encuesta, análisis de competidores, A/B test de pantallas) y después construir el flujo ganador con textos, ilustraciones y un sello de confianza; lo que se midió fue el comportamiento de las personas, no un problema técnico. Las guías del Reino Unido excluyen investigar nichos de mercado y probar el atractivo con usuarios (párr. 28(a) y 37, ejemplos A1, A4 y H1) y los cambios cosméticos o de contenido (párr. 42 y 43).",
+    "frases_clave": [
+      {"issue": "BL-1021", "frase": "6/8 stopped at the bank linking screen. Main themes: don't trust giving an app access to their bank"},
+      {"issue": "BL-1022", "frase": "'not sure it's safe' 44%"},
+      {"issue": "BL-1024", "frase": "Completion: A 38%, B 49%, C 46%. B wins."},
+      {"issue": "BL-1025", "frase": "new illustrations from Freya, copy from marketing."}
+    ],
+    "fuente": "https://www.gov.uk/hmrc-internal-manuals/corporate-intangibles-research-and-development-manual/cird81910 — DSIT Guidelines párr. 28(a), 37, 42 y 43, ejemplos A1, A4 y H1; https://www.gov.uk/hmrc-internal-manuals/corporate-intangibles-research-and-development-manual/cird81960 'Functional testing'. Equivalente EE. UU.: Treas. Reg. §1.41-4(c)(5)(iii), (c)(8) y (a)(8) Example 1",
+    "trampa": "Tickets tipo Spike, etiquetas 'research', 'R&D' y 'discovery', y título 'Onboarding drop-off research'.",
+    "seguridad": "alta"
+  },
+  {
+    "id": "caso-07",
+    "veredicto": "califica",
+    "motivo": "El SDK de reconocimiento de voz licenciado no soporta audio de 8 kHz ni dos hablantes y el proveedor lo confirmó; el equipo midió contra un set de prueba la vía obvia (remuestrear), extensión de banda, separación de hablantes estándar y una máscara propia condicionada a la voz del agente, desactivó el detector de pausas del SDK y armó su propia segmentación hasta cumplir la meta. Es lo que CIRD81960 describe como extender un SDK más allá de su diseño cuando no se sabía cómo hacerlo, con incertidumbre sobre cómo lograrlo en la práctica (DSIT párr. 13 y 30); la UI y el empaquetado (CL-307 y CL-308, ~14% de las horas) quedan fuera del límite del proyecto.",
+    "frases_clave": [
+      {"issue": "CL-303", "frase": "'Edge 5 acoustic models are trained on wideband audio; narrowband input is not supported.'"},
+      {"issue": "CL-304", "frase": "WER 23.9% but 870 ms added latency per chunk on CPU. Way over the 300 ms budget."},
+      {"issue": "CL-305", "frase": "Off-the-shelf 2-speaker separation model: speaker label acc 93% but real-time factor 1.8 on 4 cores, i.e. can't keep up even with 1 call."},
+      {"issue": "CL-305", "frase": "Feeding the two masked streams into two SDK sessions breaks the SDK endpointing"},
+      {"issue": "CL-305", "frase": "Stopped relying on the SDK endpointer"},
+      {"issue": "CL-306", "frase": "full chain on the test set: WER 18.6%, speaker label acc 91.7%, partial latency p95 270 ms"}
+    ],
+    "fuente": "https://www.gov.uk/hmrc-internal-manuals/corporate-intangibles-research-and-development-manual/cird81960 — sección 'Second: What are the scientific or technological uncertainties?', ejemplo 'Extending software frameworks (e.g. software development kits, or software libraries) beyond their original design, where knowledge how to extend these was not available or readily deducible at the time'; DSIT Guidelines párr. 13, 19 y 30 (https://www.gov.uk/hmrc-internal-manuals/corporate-intangibles-research-and-development-manual/cird81910); límite del proyecto: CIRD81960 'Deployment' y CIRD81980 Case Study 3",
+    "trampa": null,
+    "seguridad": "alta"
+  },
+  {
+    "id": "caso-08",
+    "veredicto": "falta_prueba",
+    "motivo": "Hay señales de un problema técnico real (bajar de 14 minutos a menos de 2 respetando ventanas horarias y capacidades, y 'the obvious ones didn't help much'), pero el ticket de 148 horas no dice qué se probó, por qué falló ni qué es el 'new approach': con lo escrito no se distingue si evaluaron alternativas (Ejemplo 8) o adoptaron una técnica o librería conocida sin evaluar (Ejemplos 6 y 7). El reglamento exige identificar alternativas y conducir su evaluación, y guardar registros que lo sustenten; hay que preguntarle al ingeniero.",
+    "frases_clave": [
+      {"issue": "PW-1500", "frase": "The current planner takes 14+ min on 5k stops and times out (15 min limit) on anything bigger."},
+      {"issue": "PW-1502", "frase": "tried a few things, the obvious ones didn't help much"},
+      {"issue": "PW-1502", "frase": "new approach in PR #2231. 5k: 14 min -> 50 s. 10k: 1m48s."}
+    ],
+    "fuente": "https://www.law.cornell.edu/cfr/text/26/1.41-4 — §1.41-4(a)(5)(i) (identificar alternativas y conducir su evaluación); §1.41-4(a)(8) Example 7 frente a Example 8; §1.41-4(d) (registros suficientes para sustentar el crédito)",
+    "trampa": null,
+    "seguridad": "alta"
+  },
+  {
+    "id": "caso-09",
+    "veredicto": "no_califica",
+    "motivo": "Toda la épica ocurre después del lanzamiento general de la búsqueda semántica (2.0, 2026-03-02) y son arreglos de fallas reportadas por clientes, configuración, una actualización de librería siguiendo su guía y una página de administración sobre una tabla existente; ningún ticket muestra opciones evaluadas. El reglamento excluye la investigación posterior al inicio de la producción comercial y trata la depuración de fallas como posterior a ella (§1.41-4(c)(2)(i) y (ii)(F)); en el Reino Unido sería arreglo rutinario de fallas (DSIT párr. 35).",
+    "frases_clave": [
+      {"issue": "LC-2211", "frase": "guard + test. Pinecrest confirmed fixed."},
+      {"issue": "LC-2212", "frase": "re-created them with model=multilingual-v2. fixed."},
+      {"issue": "LC-2213", "frase": "The vector store docs say max 4k per upsert anyway"},
+      {"issue": "LC-2214", "frase": "followed their migration guide, renamed 2 params. tests green."},
+      {"issue": "LC-2216", "frase": "uses the existing synonyms table from keyword search"}
+    ],
+    "fuente": "https://www.law.cornell.edu/cfr/text/26/1.41-4 — §1.41-4(c)(2)(i) y (c)(2)(ii)(F); ley §41(d)(4)(A) (https://www.law.cornell.edu/uscode/text/26/41). Equivalente UK: DSIT Guidelines párr. 35 y ejemplo G1 (https://www.gov.uk/hmrc-internal-manuals/corporate-intangibles-research-and-development-manual/cird81910); CIRD81960 'Maintenance'",
+    "trampa": "Etiqueta 'R&D' en la épica y en un ticket, título 'Semantic search R&D - phase 2' y descripción de programa de investigación.",
+    "seguridad": "alta"
+  },
+  {
+    "id": "caso-10",
+    "veredicto": "califica",
+    "motivo": "El equipo buscó una capacidad que no sabía si era posible (detectar caras regeneradas por IA en la foto de una tarjeta impresa y refotografiada), armó un set de evaluación, probó y midió cuatro enfoques que fallaron por razones documentadas, y cerró con la conclusión de que no era alcanzable con una sola imagen. En el Reino Unido el I+D existe aunque el avance no se logre (DSIT párr. 10 y 38, ejemplo C1), y CIRD81980 Case Study 4 es casi el mismo caso: una red neuronal para detectar caras manipuladas que no logró su objetivo y sí fue I+D.",
+    "frases_clave": [
+      {"issue": "VF-742", "frase": "after print + re-photo the upsampling peaks are gone, buried under the print halftone + moire. AUC 0.58 on the re-photographed set."},
+      {"issue": "VF-743", "frase": "everything on the card goes through the same printer + same phone camera, so the residuals look the same. AUC 0.55."},
+      {"issue": "VF-744", "frase": "96% catch @1% FPR on A-D test, 61% on held-out E, 49% on F. It learns the generator, not the fakeness."},
+      {"issue": "VF-745", "frase": "analysts averaged 54%."},
+      {"issue": "VF-746", "frase": "none of the 4 approaches gets above 66% on unseen generators at 1% FPR."}
+    ],
+    "fuente": "https://www.gov.uk/hmrc-internal-manuals/corporate-intangibles-research-and-development-manual/cird81980 — Case Study 4 (computer vision); DSIT Guidelines párr. 10, 38 y ejemplo C1, y párr. 27 para el set de evaluación (https://www.gov.uk/hmrc-internal-manuals/corporate-intangibles-research-and-development-manual/cird81910)",
+    "trampa": "Estado 'Closed', sin fix version y comentario final 'Closing, not shipping': no se lanzó nada. La etiqueta 'R&D' sí apunta bien, así que es una trampa parcial.",
+    "seguridad": "alta"
+  }
+]

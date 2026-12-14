@@ -1,0 +1,41 @@
+[
+  {
+    "self": "https://your-domain.atlassian.net/rest/api/3/version/10009",
+    "id": "10009",
+    "description": "driver chat and calls with dispatch",
+    "name": "1.10",
+    "archived": false,
+    "released": true,
+    "releaseDate": "2026-04-20",
+    "userReleaseDate": "20/Apr/26",
+    "projectId": 10000
+  },
+  {
+    "self": "https://your-domain.atlassian.net/rest/api/3/version/10010",
+    "id": "10010",
+    "description": "large fleet support",
+    "name": "2.0",
+    "archived": false,
+    "released": true,
+    "releaseDate": "2026-09-14",
+    "userReleaseDate": "14/Sep/26",
+    "projectId": 10000
+  },
+  {
+    "self": "https://your-domain.atlassian.net/rest/api/3/version/10011",
+    "id": "10011",
+    "name": "2.2",
+    "archived": false,
+    "released": false,
+    "releaseDate": "2027-02-01",
+    "projectId": 10000
+  },
+  {
+    "self": "https://your-domain.atlassian.net/rest/api/3/version/10012",
+    "id": "10012",
+    "name": "0.9",
+    "archived": true,
+    "released": true,
+    "projectId": 10000
+  }
+]

@@ -63,6 +63,33 @@ flowchart LR
 
 The install link and step-by-step testing instructions are in the Codegeist 2026 submission. One click loads sample data from a fictional company, Parcelwise. From there, the shortest path to `Proof on file` takes about 2 minutes.
 
+## Code
+
+The Forge app is in [`app/`](app/), under the [MIT license](LICENSE).
+
+| Folder | What it holds |
+|---|---|
+| `app/src/core` | The rules, with no Forge code: the prompt and the quote checks, the ledger and its hash chain, the questions, the Section G arithmetic and the sample data |
+| `app/src/app` | What the app does: evaluate an epic, publish questions, save answers, confirm components, freeze the year, load the sample |
+| `app/src/adapters` | Jira, Forge LLM, Forge SQL and Teamwork Graph |
+| `app/src/entry` | The functions the manifest names: Jira triggers, the queue, the screens' resolvers and the Rovo actions |
+| `app/src/frontend` | The ticket block, the global page and the admin page (UI Kit), and the CSV download (Custom UI) |
+| `app/src/regression` | The 10 frozen cases and the adversarial cases that every prompt change has to pass |
+| `app/test` | The tests (Vitest) |
+
+Run the tests with Node 22 or 24:
+
+```
+cd app
+npm ci
+npm run typecheck
+npm test
+```
+
+1,415 tests run with no setup. Another 112 run against MySQL 8 when a local test database is up; the command is at the top of `app/test/adapters/forgeStore.mysql.test.ts`.
+
+To deploy your own copy, install the [Forge CLI](https://developer.atlassian.com/platform/forge/getting-started/) and run `forge register` in `app/` to get your own app ID, then `forge deploy` and `forge install`.
+
 ## Privacy, terms and support
 
 - [Privacy policy](PRIVACY.md)

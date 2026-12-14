@@ -1,0 +1,52 @@
+{
+  "_origin": "Armado a mano con el ejemplo de GET /rest/api/3/issue/{issueIdOrKey} de la documentación REST v3 (2026-12-08). Reemplazar por la respuesta real del sitio demo.",
+  "expand": "renderedFields,names,schema,operations,editmeta,changelog,versionedRepresentations,customfield_10010.requestTypePractice",
+  "id": "10001",
+  "self": "https://your-domain.atlassian.net/rest/api/3/issue/10001",
+  "key": "DEMO-1",
+  "properties": {},
+  "fields": {
+    "summary": "Planner speed for 10k-stop days",
+    "description": {
+      "type": "doc",
+      "version": 1,
+      "content": [
+        { "type": "heading", "attrs": { "level": 2 }, "content": [{ "type": "text", "text": "Goal" }] },
+        { "type": "paragraph", "content": [{ "type": "text", "text": "Dispatchers need a plan in under 2 minutes at 10k stops." }] }
+      ]
+    },
+    "issuetype": {
+      "self": "https://your-domain.atlassian.net/rest/api/3/issuetype/10000",
+      "id": "10000",
+      "description": "Epics track collections of related bugs, stories, and tasks.",
+      "iconUrl": "https://your-domain.atlassian.net/images/icons/issuetypes/epic.svg",
+      "name": "Epic",
+      "subtask": false,
+      "hierarchyLevel": 1
+    },
+    "project": {
+      "self": "https://your-domain.atlassian.net/rest/api/3/project/10000",
+      "id": "10000",
+      "key": "DEMO",
+      "name": "Demo",
+      "projectTypeKey": "software",
+      "simplified": false
+    },
+    "status": {
+      "self": "https://your-domain.atlassian.net/rest/api/3/status/3",
+      "description": "This issue is being actively worked on at the moment by the assignee.",
+      "iconUrl": "https://your-domain.atlassian.net/images/icons/statuses/inprogress.png",
+      "name": "In Progress",
+      "id": "3",
+      "statusCategory": { "self": "https://your-domain.atlassian.net/rest/api/3/statuscategory/4", "id": 4, "key": "indeterminate", "colorName": "yellow", "name": "In Progress" }
+    },
+    "labels": ["perf"],
+    "components": [],
+    "created": "2026-04-06T10:30:00.000-0300",
+    "resolutiondate": null,
+    "fixVersions": [],
+    "assignee": null,
+    "security": null,
+    "subtasks": []
+  }
+}

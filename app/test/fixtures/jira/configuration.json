@@ -1,0 +1,16 @@
+{
+  "_origin": "Armado a mano con el ejemplo de GET /rest/api/3/configuration de la documentación REST v3 (de memoria: la página no está en las copias del 2026-12-08). Reemplazar por la respuesta real del sitio demo.",
+  "attachmentsEnabled": true,
+  "issueLinkingEnabled": true,
+  "subTasksEnabled": true,
+  "timeTrackingConfiguration": {
+    "defaultUnit": "hour",
+    "timeFormat": "pretty",
+    "workingDaysPerWeek": 5,
+    "workingHoursPerDay": 8
+  },
+  "timeTrackingEnabled": true,
+  "unassignedIssuesAllowed": true,
+  "votingEnabled": true,
+  "watchingEnabled": true
+}

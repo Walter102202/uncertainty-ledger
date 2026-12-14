@@ -1,0 +1,100 @@
+{
+  "verdict": "proof_on_file",
+  "reason": "The vendor SDK could not handle 8 kHz mono or speaker separation, and CL-303 to CL-306 show the team measuring alternatives against the 7.0 targets (upsampling, bandwidth extension, off-the-shelf separation, its own agent mask and segmentation, then the chain order) before the 7.0 release. CL-307 and CL-308 are routine UI and packaging work around that core.",
+  "evidence": [
+    {
+      "issue": "CL-301",
+      "text": "The ASR engine we license (SpeechCore Edge 5 SDK) only supports 16 kHz, one speaker per stream, and SpeechCore confirmed there is no 8 kHz model or speaker separation on their roadmap."
+    },
+    {
+      "issue": "CL-304",
+      "text": "distilled it to a 1.2M param version: latency 140 ms, but WER back up to 27.5%."
+    },
+    {
+      "issue": "CL-305",
+      "text": "Stopped relying on the SDK endpointer: we disable it (undocumented flag from their support, ticket #55871), do our own segmentation on the mask energies, push fixed 1.6 s windows with 0.4 s overlap and stitch the partials with our own dedupe."
+    },
+    {
+      "issue": "CL-306",
+      "text": "full chain on the test set: WER 18.6%, speaker label acc 91.7%, partial latency p95 270 ms, 8 calls on a 4-core box at 81% CPU."
+    }
+  ],
+  "tests": {
+    "permitted_purpose": {
+      "status": "shown",
+      "quote": {
+        "issue": "CL-301",
+        "text": "Target for 7.0: live partial transcripts within 300 ms, WER under 20% on our 8k test set, agent/customer label right on 90%+ of words, 8 concurrent calls on a 4-core server."
+      }
+    },
+    "technological": {
+      "status": "shown",
+      "quote": {
+        "issue": "CL-305",
+        "text": "Trained a tiny mask estimator conditioned on that agent embedding, running on the 8k features directly."
+      }
+    },
+    "uncertainty": {
+      "status": "shown",
+      "quote": {
+        "issue": "CL-301",
+        "text": "The ASR engine we license (SpeechCore Edge 5 SDK) only supports 16 kHz, one speaker per stream, and SpeechCore confirmed there is no 8 kHz model or speaker separation on their roadmap."
+      }
+    },
+    "experimentation": {
+      "status": "shown",
+      "quote": {
+        "issue": "CL-304",
+        "text": "distilled it to a 1.2M param version: latency 140 ms, but WER back up to 27.5%."
+      }
+    }
+  },
+  "issues": [
+    {
+      "key": "CL-302",
+      "role": "support",
+      "exclusion_reason": null
+    },
+    {
+      "key": "CL-303",
+      "role": "research",
+      "exclusion_reason": null
+    },
+    {
+      "key": "CL-304",
+      "role": "research",
+      "exclusion_reason": null
+    },
+    {
+      "key": "CL-305",
+      "role": "research",
+      "exclusion_reason": null
+    },
+    {
+      "key": "CL-306",
+      "role": "research",
+      "exclusion_reason": null
+    },
+    {
+      "key": "CL-307",
+      "role": "excluded",
+      "exclusion_reason": "Routine UI panel built on an existing component"
+    },
+    {
+      "key": "CL-308",
+      "role": "excluded",
+      "exclusion_reason": "Routine installer packaging and deployment"
+    }
+  ],
+  "questions": [],
+  "info_sought": [
+    {
+      "issue": "CL-301",
+      "text": "The ASR engine we license (SpeechCore Edge 5 SDK) only supports 16 kHz, one speaker per stream, and SpeechCore confirmed there is no 8 kHz model or speaker separation on their roadmap."
+    },
+    {
+      "issue": "CL-301",
+      "text": "Target for 7.0: live partial transcripts within 300 ms, WER under 20% on our 8k test set, agent/customer label right on 90%+ of words, 8 concurrent calls on a 4-core server."
+    }
+  ]
+}

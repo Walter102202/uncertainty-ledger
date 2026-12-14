@@ -1,0 +1,82 @@
+{
+  "verdict": "needs_answer",
+  "reason": "FM-300 and FM-301 show a concrete performance and reliability problem (a 47 minute sync that ran the phone out of storage, against a target of under 3 minutes on 3G), but FM-302, where the work was done, says only that big accounts are fine now, with no uncertainty, alternatives or measured result. FM-303 is standard UI work and FM-304 is a customer beta for feedback.",
+  "evidence": [
+    {
+      "issue": "FM-300",
+      "text": "Initial sync on a phone takes 45+ minutes and often fails on rural connections."
+    },
+    {
+      "issue": "FM-300",
+      "text": "Scouts need a usable map of their assigned area in under 3 minutes on a 3G connection, with the rest syncing in the background."
+    },
+    {
+      "issue": "FM-301",
+      "text": "47 min, 1.9 GB downloaded, phone ran out of storage twice before finishing."
+    }
+  ],
+  "tests": {
+    "permitted_purpose": {
+      "status": "shown",
+      "quote": {
+        "issue": "FM-300",
+        "text": "Scouts need a usable map of their assigned area in under 3 minutes on a 3G connection, with the rest syncing in the background."
+      }
+    },
+    "technological": {
+      "status": "shown",
+      "quote": {
+        "issue": "FM-300",
+        "text": "Initial sync on a phone takes 45+ minutes and often fails on rural connections."
+      }
+    },
+    "uncertainty": {
+      "status": "missing",
+      "quote": null
+    },
+    "experimentation": {
+      "status": "missing",
+      "quote": null
+    }
+  },
+  "issues": [
+    {
+      "key": "FM-301",
+      "role": "support",
+      "exclusion_reason": null
+    },
+    {
+      "key": "FM-302",
+      "role": "research",
+      "exclusion_reason": null
+    },
+    {
+      "key": "FM-303",
+      "role": "excluded",
+      "exclusion_reason": "Standard UI work built from a design"
+    },
+    {
+      "key": "FM-304",
+      "role": "excluded",
+      "exclusion_reason": "User feedback beta (user study)"
+    }
+  ],
+  "questions": [
+    {
+      "issue": "FM-302",
+      "test": "uncertainty",
+      "text": "In FM-302 you wrote \"done, big accounts are fine now\". At the start, what was not known about getting a usable map in under 3 minutes on 3G, and why did the sync as it stood not settle it?"
+    },
+    {
+      "issue": "FM-302",
+      "test": "experimentation",
+      "text": "In FM-302 you wrote \"done, big accounts are fine now\". What did you measure after the change on a large account, and how did the result compare with the 47 min baseline in FM-301?"
+    }
+  ],
+  "info_sought": [
+    {
+      "issue": "FM-300",
+      "text": "Scouts need a usable map of their assigned area in under 3 minutes on a 3G connection, with the rest syncing in the background."
+    }
+  ]
+}

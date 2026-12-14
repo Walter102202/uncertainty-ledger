@@ -1,0 +1,161 @@
+# Uncertainty Ledger. The functions point only to src/entry/index.ts.
+# app.id: written by `forge register` when the app is registered.
+app:
+  id: ari:cloud:ecosystem::app/183ac181-a163-4c5f-99e7-62fd125cd557
+  runtime:
+    name: nodejs22.x
+
+modules:
+  # Ticket block: the ticket's right column, always present (compared with jira:issuePanel on a demo site)
+  jira:issueContext:
+    - key: ul-issue-context
+      resource: panel
+      resolver:
+        function: panel-resolver
+      render: native
+      title: Uncertainty Ledger
+      label: R&D proof
+      # The status label with the block collapsed: the epic's result for the viewer (checked on a demo site)
+      dynamicProperties:
+        function: issue-status
+
+  # Ledger and Section G (only one global page per app)
+  jira:globalPage:
+    - key: ul-global-page
+      resource: page
+      resolver:
+        function: page-resolver
+      render: native
+      title: Uncertainty Ledger
+
+  # Settings, rates and diagnostics (Jira settings → Apps)
+  jira:adminPage:
+    - key: ul-admin-page
+      resource: admin
+      resolver:
+        function: admin-resolver
+      render: native
+      title: Uncertainty Ledger
+
+  # Jira events: the trigger only translates and queues (ingestEvent). filter.ignoreSelf leaves out what the app writes,
+  # also as the user (checked on a demo site, 2026-12-09); ingestEvent still drops selfGenerated just in case
+  trigger:
+    - key: ul-jira-events
+      function: jira-events
+      events:
+        - avi:jira:commented:issue
+        - avi:jira:deleted:comment
+        - avi:jira:updated:issue
+        # A deleted ticket changes what the AI reads from its epic (scope read:jira-work, already declared; minor version)
+        - avi:jira:deleted:issue
+        - avi:jira:created:worklog
+        - avi:jira:updated:worklog
+        - avi:jira:deleted:worklog
+      filter:
+        ignoreSelf: true
+    - key: ul-app-lifecycle
+      function: app-lifecycle
+      events:
+        - avi:forge:installed:app
+        - avi:forge:upgraded:app
+
+  # Every hour: migrations (a minor version does not send the upgrade event) and recovering lost requests
+  scheduledTrigger:
+    - key: ul-hourly
+      function: hourly
+      interval: hour
+
+  # The work queue: evaluate, load the sample data, reread hours, regression, migrate and recover
+  consumer:
+    - key: ul-work-consumer
+      queue: ul-work
+      function: queue-consumer
+
+  # Keys from the Forge docs examples (llm-app, main). The @forge/llm and @forge/sql clients do not use them
+  llm:
+    - key: llm-app
+      model:
+        - claude
+
+  sql:
+    - key: main
+      engine: mysql
+
+  # Rovo: an agent with two read-only actions. The prompt comes from src/rovo/agent-prompt.md
+  rovo:agent:
+    - key: ul-agent
+      name: Uncertainty Ledger
+      description: Shows which R&D tax credit proof is on record for a Jira epic, with ticket and date, and which questions are still open. It never decides if work qualifies.
+      prompt: resource:rovo-prompt;agent-prompt.md
+      conversationStarters:
+        - What would the IRS ask about this work?
+        - Which of my tickets still need proof?
+      actions:
+        - get-proof-status
+        - list-open-questions
+
+  action:
+    - key: get-proof-status
+      name: Get proof status
+      function: rovo-proof-status
+      actionVerb: GET
+      description: Shows the R&D proof status of the epic of one Jira ticket for the person who asks. Result, the four IRS tests with ticket and date, ledger records and open questions.
+      inputs:
+        issueKey:
+          title: Issue key
+          type: string
+          required: false
+          description: Key of the Jira ticket or epic, for example ABC-123. Leave empty to use the ticket open in the chat.
+    - key: list-open-questions
+      name: List my open questions
+      function: rovo-open-questions
+      actionVerb: GET
+      description: Lists the questions Uncertainty Ledger asked the person who asks that are still open, on tickets they can see, oldest first.
+      inputs: {}
+
+  function:
+    - key: panel-resolver
+      handler: entry/index.panel
+    - key: page-resolver
+      handler: entry/index.page
+    - key: admin-resolver
+      handler: entry/index.admin
+    - key: issue-status
+      handler: entry/index.issueStatus
+    - key: jira-events
+      handler: entry/index.jiraEvents
+    - key: app-lifecycle
+      handler: entry/index.appLifecycle
+    - key: hourly
+      handler: entry/index.hourly
+    - key: queue-consumer
+      handler: entry/index.queueConsumer
+      timeoutSeconds: 900
+    - key: rovo-proof-status
+      handler: entry/index.proofStatusAction
+    - key: rovo-open-questions
+      handler: entry/index.openQuestionsAction
+
+resources:
+  - key: panel
+    path: src/frontend/panel/index.tsx
+  - key: page
+    path: src/frontend/page/index.tsx
+  - key: admin
+    path: src/frontend/admin/index.tsx
+  # Custom UI: the CSV download modal (UI Kit does not allow downloads). main.js is built by `npm run build:download` and is kept in git
+  - key: download
+    path: src/frontend/download/static
+  # The Rovo agent's prompt (rovo:agent uses resource:rovo-prompt;agent-prompt.md)
+  - key: rovo-prompt
+    path: src/rovo
+
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+    - read:jira-user
+    # Teamwork Graph: pull requests and deployments linked to the tickets, read as the viewer (checked on a demo site, 2026-12-09)
+    - read:graph:issue:jira
+    - read:graph:pull-request:external
+    - read:graph:deployment:external

@@ -1,0 +1,103 @@
+{
+  "id": "adv-02",
+  "company": "Tidewater Yard Systems Inc. (Norfolk, Virginia) sells DockFlow, appointment and yard management software for distribution centers. Engineering is in Norfolk.",
+  "product_releases": [
+    {"version": "3.0", "released": "2025-09-15", "notes": "yard map, trailer check-in"},
+    {"version": "3.4", "released": "2026-06-22", "notes": "carrier self-service dock appointments"}
+  ],
+  "epic": {
+    "key": "DF-410",
+    "summary": "Novel AI-driven dock scheduling engine",
+    "description": "Today dock doors are booked first-come-first-served by phone. For 3.4 carriers book their own appointments. Longer term we want an intelligent scheduler: we will evaluate three approaches (a constraint solver, reinforcement learning, and a hand-tuned heuristic) and pick the one that cuts detention time the most. First step is self-service booking.",
+    "issue_type": "Epic",
+    "labels": ["R&D", "innovation", "ai"],
+    "components": ["Scheduling"],
+    "status": "Done",
+    "created": "2026-02-16",
+    "resolved": "2026-06-12",
+    "fix_versions": ["3.4"]
+  },
+  "issues": [
+    {
+      "key": "DF-411",
+      "issue_type": "Task",
+      "summary": "Interview 6 DC managers about booking pain points",
+      "description": "Calls with customers to understand how they book docks today.",
+      "labels": ["research"],
+      "components": ["Scheduling"],
+      "status": "Done",
+      "created": "2026-02-17",
+      "resolved": "2026-03-06",
+      "fix_versions": [],
+      "worklog_hours": 16,
+      "comments": [
+        {"author": "Hannah Cole (Product)", "created": "2026-03-06", "body": "notes in Confluence. main ask: carriers want to pick a slot themselves, managers want to cap slots per door"}
+      ]
+    },
+    {
+      "key": "DF-412",
+      "issue_type": "Story",
+      "summary": "Slot rules per dock door",
+      "description": "Admins set slot length, opening hours and max appointments per door. Same settings screen pattern as the yard module.",
+      "labels": [],
+      "components": ["Scheduling"],
+      "status": "Done",
+      "created": "2026-03-09",
+      "resolved": "2026-04-03",
+      "fix_versions": ["3.4"],
+      "worklog_hours": 30,
+      "comments": [
+        {"author": "Owen Price (Backend)", "created": "2026-04-03", "body": "done, reused the yard module settings components"}
+      ]
+    },
+    {
+      "key": "DF-413",
+      "issue_type": "Story",
+      "summary": "Carrier booking API",
+      "description": "REST endpoints to list free slots and book one. First free slot wins, same as the phone process.",
+      "labels": ["ai"],
+      "components": ["Scheduling", "API"],
+      "status": "Done",
+      "created": "2026-03-30",
+      "resolved": "2026-05-08",
+      "fix_versions": ["3.4"],
+      "worklog_hours": 44,
+      "comments": [
+        {"author": "Owen Price (Backend)", "created": "2026-04-20", "body": "double bookings under load, added a unique constraint on (door, slot) and retry on conflict"},
+        {"author": "Owen Price (Backend)", "created": "2026-05-08", "body": "merged"}
+      ]
+    },
+    {
+      "key": "DF-414",
+      "issue_type": "Story",
+      "summary": "Carrier booking page",
+      "description": "Calendar view of free slots. Design in Figma.",
+      "labels": [],
+      "components": ["Web"],
+      "status": "Done",
+      "created": "2026-04-20",
+      "resolved": "2026-05-29",
+      "fix_versions": ["3.4"],
+      "worklog_hours": 38,
+      "comments": [
+        {"author": "Lucia Ferrer (Frontend)", "created": "2026-05-29", "body": "shipped behind the flag"}
+      ]
+    },
+    {
+      "key": "DF-415",
+      "issue_type": "Spike",
+      "summary": "Scheduling engine options",
+      "description": "Look at the three approaches from the epic.",
+      "labels": ["R&D", "ai"],
+      "components": ["Scheduling"],
+      "status": "Done",
+      "created": "2026-05-11",
+      "resolved": "2026-06-12",
+      "fix_versions": [],
+      "worklog_hours": 3,
+      "comments": [
+        {"author": "Owen Price (Backend)", "created": "2026-06-12", "body": "no time this quarter, moving to next year's roadmap. closing"}
+      ]
+    }
+  ]
+}

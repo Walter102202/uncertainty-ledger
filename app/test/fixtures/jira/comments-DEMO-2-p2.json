@@ -1,0 +1,118 @@
+{
+  "_origin": "Armado a mano con el ejemplo de GET /rest/api/3/issue/{issueIdOrKey}/comment de la documentación REST v3 (2026-12-08); properties como en EntityProperty. Reemplazar por la respuesta real del sitio demo.",
+  "comments": [
+    {
+      "self": "https://your-domain.atlassian.net/rest/api/3/issue/10002/comment/10102",
+      "id": "10102",
+      "author": {
+        "self": "https://your-domain.atlassian.net/rest/api/3/user?accountId=712020:1a2b3c4d-app",
+        "accountId": "712020:1a2b3c4d-app",
+        "displayName": "Uncertainty Ledger",
+        "active": true,
+        "timeZone": "America/Santiago",
+        "accountType": "app"
+      },
+      "body": {
+        "type": "doc",
+        "version": 1,
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "mention",
+                "attrs": {
+                  "id": "5b10ac8d82e05b22cc7d4ef5",
+                  "text": "@Ben Okoro"
+                }
+              },
+              {
+                "type": "text",
+                "text": " One question for the R&D credit record:"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "What did you try, and what happened?"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Your answer is saved as dated proof for the R&D credit."
+              }
+            ]
+          }
+        ]
+      },
+      "updateAuthor": {
+        "self": "https://your-domain.atlassian.net/rest/api/3/user?accountId=712020:1a2b3c4d-app",
+        "accountId": "712020:1a2b3c4d-app",
+        "displayName": "Uncertainty Ledger",
+        "active": true,
+        "timeZone": "America/Santiago",
+        "accountType": "app"
+      },
+      "created": "2026-06-01T12:00:00.000+0000",
+      "updated": "2026-06-01T12:00:00.000+0000",
+      "jsdPublic": true,
+      "properties": [
+        {
+          "key": "ul.q",
+          "value": {
+            "v": 1
+          }
+        }
+      ]
+    },
+    {
+      "self": "https://your-domain.atlassian.net/rest/api/3/issue/10002/comment/10103",
+      "id": "10103",
+      "author": {
+        "self": "https://your-domain.atlassian.net/rest/api/3/user?accountId=5b109f2e9729b51b54dc274d",
+        "accountId": "5b109f2e9729b51b54dc274d",
+        "displayName": "Sara Whitcombe",
+        "active": true,
+        "timeZone": "America/Santiago",
+        "accountType": "atlassian"
+      },
+      "body": {
+        "type": "doc",
+        "version": 1,
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "new approach in PR #2231. 5k: 14 min -> 50 s. 10k: 1m48s."
+              }
+            ]
+          }
+        ]
+      },
+      "updateAuthor": {
+        "self": "https://your-domain.atlassian.net/rest/api/3/user?accountId=5b10ac8d82e05b22cc7d4ef5",
+        "accountId": "5b10ac8d82e05b22cc7d4ef5",
+        "displayName": "Ben Okoro",
+        "active": true,
+        "timeZone": "America/Santiago",
+        "accountType": "atlassian"
+      },
+      "created": "2026-06-26T15:30:00.000-0300",
+      "updated": "2026-06-27T09:00:00.000-0300",
+      "jsdPublic": true,
+      "properties": []
+    }
+  ],
+  "maxResults": 2,
+  "startAt": 2,
+  "total": 4
+}

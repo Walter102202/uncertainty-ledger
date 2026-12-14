@@ -1,0 +1,120 @@
+{
+  "id": "caso-04",
+  "company": "Corvane Analytics Ltd (Bristol, UK) sells TurbineWatch, a SaaS that wind farm operators use to monitor turbine health from the SCADA data their turbines already produce. Engineering is in Bristol.",
+  "product_releases": [
+    {"version": "3.0", "released": "2025-11-03", "notes": "fleet dashboard, alarm analytics"},
+    {"version": "3.2", "released": "2026-07-06", "notes": "gearbox health score (beta, all customers)"}
+  ],
+  "epic": {
+    "key": "TW-560",
+    "summary": "Novel gearbox bearing failure prediction from 10-min SCADA data",
+    "description": "The usual view in the industry is that you can't see gearbox bearing damage coming without high-frequency vibration sensors (CMS), which most of our customers' older turbines don't have. We want to predict high-speed-shaft bearing failures 30+ days ahead using only the 10-minute SCADA averages (temperatures, power, rotor speed). This would be a first in the market and the headline feature of 3.2.",
+    "issue_type": "Epic",
+    "labels": ["R&D", "innovation", "ml"],
+    "components": ["Analytics", "ML"],
+    "status": "Done",
+    "created": "2026-02-09",
+    "resolved": "2026-06-26",
+    "fix_versions": ["3.2"]
+  },
+  "issues": [
+    {
+      "key": "TW-561",
+      "issue_type": "Task",
+      "summary": "Get failure history from customers",
+      "description": "Need labelled failures. Ask Ridgeback Energy + 2 others for gearbox replacement records 2019-2025.",
+      "labels": ["ml"],
+      "components": ["ML"],
+      "status": "Done",
+      "created": "2026-02-10",
+      "resolved": "2026-02-20",
+      "fix_versions": [],
+      "worklog_hours": 18,
+      "comments": [
+        {"author": "Isla Murray (Data Science)", "created": "2026-02-20", "body": "got 41 HSS bearing failures across 3 operators, 612 turbines. matched to SCADA."}
+      ]
+    },
+    {
+      "key": "TW-562",
+      "issue_type": "Task",
+      "summary": "Feature pipeline for SCADA",
+      "description": "10-min data -> features per turbine per day.",
+      "labels": ["ml"],
+      "components": ["Analytics"],
+      "status": "Done",
+      "created": "2026-02-16",
+      "resolved": "2026-03-13",
+      "fix_versions": ["3.2"],
+      "worklog_hours": 46,
+      "comments": [
+        {"author": "Rhys Pemberton (Data Eng)", "created": "2026-03-13", "body": "done, works now. runs nightly."}
+      ]
+    },
+    {
+      "key": "TW-563",
+      "issue_type": "Story",
+      "summary": "First model",
+      "description": "Train a baseline on the features from TW-562.",
+      "labels": ["ml", "R&D"],
+      "components": ["ML"],
+      "status": "Done",
+      "created": "2026-03-02",
+      "resolved": "2026-04-10",
+      "fix_versions": ["3.2"],
+      "worklog_hours": 52,
+      "comments": [
+        {"author": "Isla Murray (Data Science)", "created": "2026-03-27", "body": "the 10-min averaging hides most of what we need, this is the hard bit"},
+        {"author": "Isla Murray (Data Science)", "created": "2026-04-10", "body": "first version done. numbers look ok"}
+      ]
+    },
+    {
+      "key": "TW-564",
+      "issue_type": "Story",
+      "summary": "Try different model",
+      "description": "see if we can do better than v1",
+      "labels": ["ml", "R&D"],
+      "components": ["ML"],
+      "status": "Done",
+      "created": "2026-04-13",
+      "resolved": "2026-05-08",
+      "fix_versions": ["3.2"],
+      "worklog_hours": 61,
+      "comments": [
+        {"author": "Isla Murray (Data Science)", "created": "2026-05-08", "body": "tried a few things, went with the second one, better on the backtest. merged"},
+        {"author": "Callum Shah (CTO)", "created": "2026-05-08", "body": "nice!"}
+      ]
+    },
+    {
+      "key": "TW-565",
+      "issue_type": "Task",
+      "summary": "Backtest on 2025 failures",
+      "description": "Run the model over 2025 and check against the known failures.",
+      "labels": ["ml"],
+      "components": ["ML"],
+      "status": "Done",
+      "created": "2026-05-11",
+      "resolved": "2026-05-22",
+      "fix_versions": [],
+      "worklog_hours": 14,
+      "comments": [
+        {"author": "Isla Murray (Data Science)", "created": "2026-05-22", "body": "ok, catches most of them. details in the notebook"}
+      ]
+    },
+    {
+      "key": "TW-566",
+      "issue_type": "Story",
+      "summary": "Gearbox health score on turbine page",
+      "description": "Show score 0-100 + 90-day trend on the turbine page. Design in Figma.",
+      "labels": [],
+      "components": ["Web"],
+      "status": "Done",
+      "created": "2026-05-18",
+      "resolved": "2026-06-19",
+      "fix_versions": ["3.2"],
+      "worklog_hours": 22,
+      "comments": [
+        {"author": "Rhys Pemberton (Data Eng)", "created": "2026-06-19", "body": "shipped to beta"}
+      ]
+    }
+  ]
+}

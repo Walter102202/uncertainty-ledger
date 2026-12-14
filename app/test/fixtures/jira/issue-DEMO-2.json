@@ -1,0 +1,91 @@
+{
+  "_origin": "Armado a mano con el ejemplo de GET /rest/api/3/issue/{issueIdOrKey} de la documentación REST v3 (2026-12-08). Reemplazar por la respuesta real del sitio demo.",
+  "expand": "renderedFields,names,schema,operations,editmeta,changelog,versionedRepresentations",
+  "id": "10002",
+  "self": "https://your-domain.atlassian.net/rest/api/3/issue/10002",
+  "key": "DEMO-2",
+  "properties": {},
+  "fields": {
+    "summary": "Rewrite planner core",
+    "description": {
+      "type": "doc",
+      "version": 1,
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            { "type": "text", "text": "Whatever it takes to get under " },
+            { "type": "text", "text": "2 min", "marks": [{ "type": "strong" }] },
+            { "type": "text", "text": " at 10k stops." }
+          ]
+        }
+      ]
+    },
+    "issuetype": {
+      "self": "https://your-domain.atlassian.net/rest/api/3/issuetype/10001",
+      "id": "10001",
+      "description": "Stories track functionality or features expressed as user goals.",
+      "iconUrl": "https://your-domain.atlassian.net/rest/api/2/universal_avatar/view/type/issuetype/avatar/10315?size=medium",
+      "name": "Story",
+      "subtask": false,
+      "avatarId": 10315,
+      "hierarchyLevel": 0
+    },
+    "project": {
+      "self": "https://your-domain.atlassian.net/rest/api/3/project/10000",
+      "id": "10000",
+      "key": "DEMO",
+      "name": "Demo",
+      "projectTypeKey": "software",
+      "simplified": false
+    },
+    "status": {
+      "self": "https://your-domain.atlassian.net/rest/api/3/status/10002",
+      "description": "",
+      "iconUrl": "https://your-domain.atlassian.net/",
+      "name": "Done",
+      "id": "10002",
+      "statusCategory": { "self": "https://your-domain.atlassian.net/rest/api/3/statuscategory/3", "id": 3, "key": "done", "colorName": "green", "name": "Done" }
+    },
+    "labels": ["perf", "planner"],
+    "components": [{ "self": "https://your-domain.atlassian.net/rest/api/3/component/10000", "id": "10000", "name": "Routing" }],
+    "created": "2026-04-13T10:00:00.000-0300",
+    "resolutiondate": "2026-06-26T18:00:00.000-0300",
+    "fixVersions": [
+      { "self": "https://your-domain.atlassian.net/rest/api/3/version/10010", "id": "10010", "description": "", "name": "2.0", "archived": false, "released": true, "releaseDate": "2026-09-14" }
+    ],
+    "assignee": {
+      "self": "https://your-domain.atlassian.net/rest/api/3/user?accountId=5b10a2844c20165700ede21g",
+      "accountId": "5b10a2844c20165700ede21g",
+      "displayName": "Mia Krystof",
+      "active": true,
+      "timeZone": "America/Santiago",
+      "accountType": "atlassian"
+    },
+    "security": null,
+    "parent": {
+      "id": "10001",
+      "key": "DEMO-1",
+      "self": "https://your-domain.atlassian.net/rest/api/3/issue/10001",
+      "fields": {
+        "summary": "Planner speed for 10k-stop days",
+        "status": { "name": "In Progress", "id": "3", "statusCategory": { "id": 4, "key": "indeterminate", "colorName": "yellow", "name": "In Progress" } },
+        "priority": { "name": "Medium", "id": "3" },
+        "issuetype": { "id": "10000", "name": "Epic", "subtask": false, "hierarchyLevel": 1 }
+      }
+    },
+    "subtasks": [
+      {
+        "id": "10005",
+        "key": "DEMO-5",
+        "self": "https://your-domain.atlassian.net/rest/api/3/issue/10005",
+        "fields": {
+          "summary": "Benchmark harness",
+          "status": { "name": "Done", "id": "10002", "statusCategory": { "id": 3, "key": "done", "colorName": "green", "name": "Done" } },
+          "priority": { "name": "Medium", "id": "3" },
+          "issuetype": { "id": "10003", "name": "Subtask", "subtask": true, "hierarchyLevel": -1 }
+        }
+      }
+    ]
+  }
+}

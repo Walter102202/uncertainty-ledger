@@ -1,0 +1,119 @@
+{
+  "id": "caso-03",
+  "company": "Ledgerline Software Corp. (Minneapolis, Minnesota) licenses Ledgerline AP, an accounts-payable automation product (invoice capture, approvals, ERP export) to mid-size companies. Engineering is in Minneapolis.",
+  "product_releases": [
+    {"version": "7.0", "released": "2025-09-15", "notes": "configurable approval chains, CSV/SFTP export framework"},
+    {"version": "7.2", "released": "2026-01-19", "notes": "approval rule types: amount bands, GL ranges, department head"},
+    {"version": "7.2.1", "released": "2026-03-23", "notes": "patch: cost center owner approver type, new export template"}
+  ],
+  "epic": {
+    "key": "LL-1290",
+    "summary": "Harbor Freightways onboarding: approvals, SAP export, vendor migration",
+    "description": "Enterprise onboarding for Harbor Freightways (signed 2026-01-30). Deliverables per SOW HF-2026-01: their 5-level approval matrix, the export file in the layout their SAP team specified, migrate their vendor master from their old AP tool, SSO. Go-live March 30.",
+    "issue_type": "Epic",
+    "labels": ["customer", "harbor-freightways"],
+    "components": ["Approvals", "Exports", "Migration"],
+    "status": "Done",
+    "created": "2026-02-02",
+    "resolved": "2026-04-03",
+    "fix_versions": ["7.2.1"]
+  },
+  "issues": [
+    {
+      "key": "LL-1291",
+      "issue_type": "Story",
+      "summary": "Configure Harbor approval matrix (5 levels)",
+      "description": "Matrix from Harbor's finance team (attached xlsx): amount bands x cost center. Level 3 must be the cost center owner, which we don't have as an approver type yet.",
+      "labels": ["harbor-freightways"],
+      "components": ["Approvals"],
+      "status": "Done",
+      "created": "2026-02-03",
+      "resolved": "2026-02-11",
+      "fix_versions": ["7.2.1"],
+      "worklog_hours": 26,
+      "comments": [
+        {"author": "Greta Lindqvist (Backend)", "created": "2026-02-06", "body": "Levels 1,2,4,5 are plain amount-band rules, configured in admin. For level 3 I added a 'cost center owner' approver type, it's a lookup on the cost_centers table they send us, same pattern as the existing 'department head' type."},
+        {"author": "Greta Lindqvist (Backend)", "created": "2026-02-11", "body": "Harbor finance (Kim) signed off on the 14 test invoices."}
+      ]
+    },
+    {
+      "key": "LL-1292",
+      "issue_type": "Story",
+      "summary": "SAP export in Harbor's layout",
+      "description": "Their SAP team wants a fixed-width file, 23 fields, spec attached (HF_AP_Interface_v3.pdf). Drop on their SFTP nightly.",
+      "labels": ["harbor-freightways"],
+      "components": ["Exports"],
+      "status": "Done",
+      "created": "2026-02-09",
+      "resolved": "2026-02-25",
+      "fix_versions": ["7.2.1"],
+      "worklog_hours": 21,
+      "comments": [
+        {"author": "Owen Brandt (Integrations)", "created": "2026-02-17", "body": "New template in the export framework. Every field maps 1:1 from our invoice model except posting date (they want the approval date) and company code, which is a constant 'HF01'."},
+        {"author": "Owen Brandt (Integrations)", "created": "2026-02-25", "body": "Their SAP team loaded the test file into QA client 300 with 0 errors."}
+      ]
+    },
+    {
+      "key": "LL-1293",
+      "issue_type": "Task",
+      "summary": "Migrate Harbor vendor master (38k vendors)",
+      "description": "CSV export from AcuPay (their old tool), map to our vendor schema, load.",
+      "labels": ["harbor-freightways"],
+      "components": ["Migration"],
+      "status": "Done",
+      "created": "2026-02-16",
+      "resolved": "2026-03-06",
+      "fix_versions": [],
+      "worklog_hours": 17,
+      "comments": [
+        {"author": "Owen Brandt (Integrations)", "created": "2026-03-05", "body": "Mapping is 1:1 except AcuPay keeps the address in one field, split on line breaks. 38,412 loaded, 61 rejected for missing tax id, sent the list to Kim."}
+      ]
+    },
+    {
+      "key": "LL-1294",
+      "issue_type": "Bug",
+      "summary": "Vendor search slow for Harbor tenant",
+      "description": "Typing in the vendor picker takes 4-6s for Harbor (38k vendors). Other tenants fine.",
+      "labels": ["harbor-freightways"],
+      "components": ["Approvals"],
+      "status": "Done",
+      "created": "2026-03-09",
+      "resolved": "2026-03-10",
+      "fix_versions": [],
+      "worklog_hours": 4,
+      "comments": [
+        {"author": "Greta Lindqvist (Backend)", "created": "2026-03-10", "body": "seq scan, missing trigram index on vendor name for tenants over 10k vendors. Added the index (same as we did for Norcastle last year). 90ms now."}
+      ]
+    },
+    {
+      "key": "LL-1295",
+      "issue_type": "Task",
+      "summary": "SSO with Harbor's Okta",
+      "description": "SAML, their IdP metadata attached.",
+      "labels": ["harbor-freightways"],
+      "components": ["Auth"],
+      "status": "Done",
+      "created": "2026-02-23",
+      "resolved": "2026-02-27",
+      "fix_versions": [],
+      "worklog_hours": 5,
+      "comments": [
+        {"author": "Owen Brandt (Integrations)", "created": "2026-02-26", "body": "standard SAML setup with their metadata xml, tested with 3 of their users"}
+      ]
+    },
+    {
+      "key": "LL-1296",
+      "issue_type": "Task",
+      "summary": "Harbor logo + colors on approval emails",
+      "description": "Brand assets in the shared drive.",
+      "labels": ["harbor-freightways"],
+      "components": ["Notifications"],
+      "status": "Done",
+      "created": "2026-03-16",
+      "resolved": "2026-03-17",
+      "fix_versions": [],
+      "worklog_hours": 3,
+      "comments": []
+    }
+  ]
+}

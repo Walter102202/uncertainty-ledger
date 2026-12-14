@@ -1,0 +1,84 @@
+{
+  "_origin": "Armado a mano con los ejemplos de GET /rest/api/3/issue/{issueIdOrKey} y POST /rest/api/3/search/jql (properties como mapa por clave) de la documentación REST v3 (2026-12-08). Simula lo que deja createSample. Reemplazar por la respuesta real del sitio demo.",
+  "expand": "",
+  "id": "10030",
+  "self": "https://your-domain.atlassian.net/rest/api/3/issue/10030",
+  "key": "PW-1",
+  "properties": {
+    "ul.sample": {
+      "ref": "planner",
+      "issueIds": [
+        10031,
+        10032
+      ]
+    }
+  },
+  "fields": {
+    "summary": "Planner speed for 10k-stop days",
+    "description": {
+      "type": "doc",
+      "version": 1,
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "2.0 is sold to two new customers with 6-10k stops/day. The current planner takes 14+ min on 5k stops and times out (15 min limit) on anything bigger. Dispatchers need a plan in under 2 minutes at 10k stops, with time windows and vehicle capacities respected."
+            }
+          ]
+        }
+      ]
+    },
+    "issuetype": {
+      "self": "https://your-domain.atlassian.net/rest/api/3/issuetype/10040",
+      "id": "10040",
+      "description": "",
+      "iconUrl": "https://your-domain.atlassian.net/",
+      "name": "Epic",
+      "subtask": false,
+      "hierarchyLevel": 1
+    },
+    "project": {
+      "self": "https://your-domain.atlassian.net/rest/api/3/project/10020",
+      "id": "10020",
+      "key": "PW",
+      "name": "Parcelwise",
+      "projectTypeKey": "software",
+      "simplified": true
+    },
+    "status": {
+      "self": "https://your-domain.atlassian.net/rest/api/3/status/10000",
+      "description": "",
+      "iconUrl": "https://your-domain.atlassian.net/",
+      "name": "To Do",
+      "id": "10000",
+      "statusCategory": {
+        "self": "https://your-domain.atlassian.net/rest/api/3/statuscategory/2",
+        "id": 2,
+        "key": "new",
+        "colorName": "blue-gray",
+        "name": "To Do"
+      }
+    },
+    "labels": [
+      "perf",
+      "planner",
+      "ul-ref-planner",
+      "ul-sample"
+    ],
+    "components": [],
+    "created": "2026-12-09T14:00:01.000+0000",
+    "resolutiondate": null,
+    "fixVersions": [],
+    "assignee": {
+      "self": "https://your-domain.atlassian.net/rest/api/3/user?accountId=5c0a1b2c3d4e5f6a7b8c9d0e",
+      "accountId": "5c0a1b2c3d4e5f6a7b8c9d0e",
+      "displayName": "Demo Admin",
+      "active": true,
+      "accountType": "atlassian"
+    },
+    "security": null,
+    "subtasks": []
+  }
+}

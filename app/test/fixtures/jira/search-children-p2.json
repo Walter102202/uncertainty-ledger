@@ -1,0 +1,99 @@
+{
+  "_origin": "Armado a mano con el ejemplo de POST /rest/api/3/search/jql de la documentación REST v3 (2026-12-08). Reemplazar por la respuesta real del sitio demo.",
+  "isLast": true,
+  "issues": [
+    {
+      "expand": "",
+      "id": "10004",
+      "self": "https://your-domain.atlassian.net/rest/api/3/issue/10004",
+      "key": "DEMO-4",
+      "properties": {},
+      "fields": {
+        "summary": "Planner ignores capacity on multi-depot plans",
+        "description": {
+          "type": "doc",
+          "version": 1,
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Vehicles from depot 2 get loaded over capacity."
+                }
+              ]
+            }
+          ]
+        },
+        "issuetype": {
+          "self": "https://your-domain.atlassian.net/rest/api/3/issuetype/10004",
+          "id": "10004",
+          "description": "",
+          "iconUrl": "https://your-domain.atlassian.net/",
+          "name": "Bug",
+          "subtask": false,
+          "hierarchyLevel": 0
+        },
+        "project": {
+          "self": "https://your-domain.atlassian.net/rest/api/3/project/10000",
+          "id": "10000",
+          "key": "DEMO",
+          "name": "Demo",
+          "projectTypeKey": "software",
+          "simplified": false
+        },
+        "status": {
+          "self": "https://your-domain.atlassian.net/rest/api/3/status/1",
+          "description": "",
+          "iconUrl": "https://your-domain.atlassian.net/",
+          "name": "To Do",
+          "id": "1",
+          "statusCategory": {
+            "self": "https://your-domain.atlassian.net/rest/api/3/statuscategory/2",
+            "id": 2,
+            "key": "new",
+            "colorName": "blue-gray",
+            "name": "To Do"
+          }
+        },
+        "labels": [
+          "planner"
+        ],
+        "components": [],
+        "created": "2026-07-13T11:00:00.000-0300",
+        "resolutiondate": null,
+        "fixVersions": [],
+        "assignee": null,
+        "parent": {
+          "id": "10001",
+          "key": "DEMO-1",
+          "self": "https://your-domain.atlassian.net/rest/api/3/issue/10001",
+          "fields": {
+            "summary": "Planner speed for 10k-stop days",
+            "status": {
+              "name": "In Progress",
+              "id": "3",
+              "statusCategory": {
+                "id": 4,
+                "key": "indeterminate",
+                "colorName": "yellow",
+                "name": "In Progress"
+              }
+            },
+            "priority": {
+              "name": "Medium",
+              "id": "3"
+            },
+            "issuetype": {
+              "id": "10000",
+              "name": "Epic",
+              "subtask": false,
+              "hierarchyLevel": 1
+            }
+          }
+        },
+        "subtasks": []
+      }
+    }
+  ]
+}

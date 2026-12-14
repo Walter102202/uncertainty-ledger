@@ -1,0 +1,90 @@
+{
+  "_origin": "Armado a mano con el ejemplo de GET /rest/api/3/issue/{issueIdOrKey}/worklog de la documentación REST v3 (2026-12-08). Reemplazar por la respuesta real del sitio demo.",
+  "maxResults": 5000,
+  "startAt": 0,
+  "total": 2,
+  "worklogs": [
+    {
+      "self": "https://your-domain.atlassian.net/rest/api/3/issue/10002/worklog/10200",
+      "author": {
+        "self": "https://your-domain.atlassian.net/rest/api/3/user?accountId=5b10ac8d82e05b22cc7d4ef5",
+        "accountId": "5b10ac8d82e05b22cc7d4ef5",
+        "displayName": "Ben Okoro",
+        "active": true,
+        "timeZone": "America/Santiago",
+        "accountType": "atlassian"
+      },
+      "updateAuthor": {
+        "self": "https://your-domain.atlassian.net/rest/api/3/user?accountId=5b10ac8d82e05b22cc7d4ef5",
+        "accountId": "5b10ac8d82e05b22cc7d4ef5",
+        "displayName": "Ben Okoro",
+        "active": true,
+        "timeZone": "America/Santiago",
+        "accountType": "atlassian"
+      },
+      "comment": {
+        "type": "doc",
+        "version": 1,
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "I did some work here."
+              }
+            ]
+          }
+        ]
+      },
+      "created": "2026-04-13T11:00:00.000-0300",
+      "updated": "2026-04-13T11:05:00.000-0300",
+      "started": "2026-04-13T11:00:00.000-0300",
+      "timeSpent": "",
+      "timeSpentSeconds": 86400,
+      "id": "10200",
+      "issueId": "10002"
+    },
+    {
+      "self": "https://your-domain.atlassian.net/rest/api/3/issue/10002/worklog/10201",
+      "author": {
+        "self": "https://your-domain.atlassian.net/rest/api/3/user?accountId=5b109f2e9729b51b54dc274d",
+        "accountId": "5b109f2e9729b51b54dc274d",
+        "displayName": "Sara Whitcombe",
+        "active": true,
+        "timeZone": "America/Santiago",
+        "accountType": "atlassian"
+      },
+      "updateAuthor": {
+        "self": "https://your-domain.atlassian.net/rest/api/3/user?accountId=5b109f2e9729b51b54dc274d",
+        "accountId": "5b109f2e9729b51b54dc274d",
+        "displayName": "Sara Whitcombe",
+        "active": true,
+        "timeZone": "America/Santiago",
+        "accountType": "atlassian"
+      },
+      "comment": {
+        "type": "doc",
+        "version": 1,
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "I did some work here."
+              }
+            ]
+          }
+        ]
+      },
+      "created": "2026-05-18T12:00:00.000-0300",
+      "updated": "2026-05-19T08:00:00.000-0300",
+      "started": "2026-05-18T12:00:00.000-0300",
+      "timeSpent": "",
+      "timeSpentSeconds": 28800,
+      "id": "10201",
+      "issueId": "10002"
+    }
+  ]
+}

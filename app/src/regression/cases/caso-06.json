@@ -1,0 +1,119 @@
+{
+  "id": "caso-06",
+  "company": "Brightloom Money Ltd (Manchester, UK) makes Brightloom, a budgeting app for iOS and Android that links to users' bank accounts through open banking. Engineering and product are in Manchester.",
+  "product_releases": [
+    {"version": "4.0", "released": "2025-10-14", "notes": "shared budgets for couples"},
+    {"version": "4.3", "released": "2026-04-27", "notes": "new onboarding"}
+  ],
+  "epic": {
+    "key": "BL-1020",
+    "summary": "Onboarding drop-off research",
+    "description": "Only 38% of new installs finish onboarding (bank linked + first budget created). Run a discovery/research spike to find out why users drop off and test solutions, then build the winning flow for 4.3.",
+    "issue_type": "Epic",
+    "labels": ["research", "R&D", "discovery"],
+    "components": ["Onboarding", "Mobile"],
+    "status": "Done",
+    "created": "2026-01-19",
+    "resolved": "2026-04-24",
+    "fix_versions": ["4.3"]
+  },
+  "issues": [
+    {
+      "key": "BL-1021",
+      "issue_type": "Spike",
+      "summary": "User interviews: people who dropped off",
+      "description": "Recruit 8 users who installed but didn't link a bank. 30 min calls.",
+      "labels": ["research"],
+      "components": ["Onboarding"],
+      "status": "Done",
+      "created": "2026-01-20",
+      "resolved": "2026-02-03",
+      "fix_versions": [],
+      "worklog_hours": 20,
+      "comments": [
+        {"author": "Freya Oduya (Product Design)", "created": "2026-02-03", "body": "8 done. 6/8 stopped at the bank linking screen. Main themes: don't trust giving an app access to their bank (even though it's open banking), screen looked 'scammy', too much text."}
+      ]
+    },
+    {
+      "key": "BL-1022",
+      "issue_type": "Spike",
+      "summary": "In-app survey when users leave the bank-linking screen",
+      "description": "One question, 4 options + free text.",
+      "labels": ["research"],
+      "components": ["Onboarding"],
+      "status": "Done",
+      "created": "2026-01-26",
+      "resolved": "2026-02-09",
+      "fix_versions": [],
+      "worklog_hours": 6,
+      "comments": [
+        {"author": "Freya Oduya (Product Design)", "created": "2026-02-09", "body": "1,140 responses. 'not sure it's safe' 44%, 'will do it later' 31%, 'my bank isn't listed' 9%, other 16%"}
+      ]
+    },
+    {
+      "key": "BL-1023",
+      "issue_type": "Spike",
+      "summary": "Competitor teardown",
+      "description": "Screen-record the onboarding of 4 budgeting apps.",
+      "labels": ["research"],
+      "components": ["Onboarding"],
+      "status": "Done",
+      "created": "2026-01-26",
+      "resolved": "2026-01-30",
+      "fix_versions": [],
+      "worklog_hours": 8,
+      "comments": [
+        {"author": "Freya Oduya (Product Design)", "created": "2026-01-30", "body": "Most of them put a short 'how open banking works' explainer + FCA badge before the bank list. 2 of 4 let you skip linking."}
+      ]
+    },
+    {
+      "key": "BL-1024",
+      "issue_type": "Spike",
+      "summary": "A/B test 3 onboarding variants",
+      "description": "A: current. B: 3 steps instead of 6, explainer card before the bank list, FCA reg number visible. C: B + let users build a budget before linking. Use our feature flags + analytics funnels.",
+      "labels": ["research", "R&D"],
+      "components": ["Onboarding", "Mobile"],
+      "status": "Done",
+      "created": "2026-02-16",
+      "resolved": "2026-03-23",
+      "fix_versions": [],
+      "worklog_hours": 24,
+      "comments": [
+        {"author": "Joe Whitfield (Mobile)", "created": "2026-03-02", "body": "variants behind flags, 33/33/33 split from today"},
+        {"author": "Freya Oduya (Product Design)", "created": "2026-03-23", "body": "3 weeks, ~21k installs. Completion: A 38%, B 49%, C 46%. B wins. C users who skipped linking mostly never came back."}
+      ]
+    },
+    {
+      "key": "BL-1025",
+      "issue_type": "Story",
+      "summary": "Build onboarding variant B for everyone",
+      "description": "Copy, illustrations, explainer card, FCA badge, 3-step flow. Remove old screens.",
+      "labels": [],
+      "components": ["Onboarding", "Mobile"],
+      "status": "Done",
+      "created": "2026-03-24",
+      "resolved": "2026-04-15",
+      "fix_versions": ["4.3"],
+      "worklog_hours": 34,
+      "comments": [
+        {"author": "Joe Whitfield (Mobile)", "created": "2026-04-15", "body": "done. new illustrations from Freya, copy from marketing. old screens removed."}
+      ]
+    },
+    {
+      "key": "BL-1026",
+      "issue_type": "Bug",
+      "summary": "Explainer card text cut off on iPhone SE",
+      "description": "Last line of the card is hidden with large text setting.",
+      "labels": [],
+      "components": ["Mobile"],
+      "status": "Done",
+      "created": "2026-04-16",
+      "resolved": "2026-04-17",
+      "fix_versions": ["4.3"],
+      "worklog_hours": 2,
+      "comments": [
+        {"author": "Joe Whitfield (Mobile)", "created": "2026-04-17", "body": "dynamic type scaling, fixed"}
+      ]
+    }
+  ]
+}

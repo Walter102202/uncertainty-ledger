@@ -1,0 +1,161 @@
+{
+  "_origin": "Armado a mano con el ejemplo de GET /rest/api/3/issue/{issueIdOrKey}/comment de la documentación REST v3 (2026-12-08). Simula lo que deja createSample y la pregunta de la app. Reemplazar por la respuesta real del sitio demo.",
+  "comments": [
+    {
+      "self": "https://your-domain.atlassian.net/rest/api/3/issue/10032/comment/10300",
+      "id": "10300",
+      "author": {
+        "self": "https://your-domain.atlassian.net/rest/api/3/user?accountId=712020:1a2b3c4d-app",
+        "accountId": "712020:1a2b3c4d-app",
+        "displayName": "Uncertainty Ledger",
+        "active": true,
+        "accountType": "app"
+      },
+      "body": {
+        "type": "doc",
+        "version": 1,
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Sample · Ben Okoro · 2026-05-15"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "tried a few things, the obvious ones didn't help much"
+              }
+            ]
+          }
+        ]
+      },
+      "updateAuthor": {
+        "self": "https://your-domain.atlassian.net/rest/api/3/user?accountId=712020:1a2b3c4d-app",
+        "accountId": "712020:1a2b3c4d-app",
+        "displayName": "Uncertainty Ledger",
+        "active": true,
+        "accountType": "app"
+      },
+      "created": "2026-12-09T14:00:20.000+0000",
+      "updated": "2026-12-09T14:00:20.000+0000",
+      "jsdPublic": true,
+      "properties": [
+        {
+          "key": "ul.sample",
+          "value": {
+            "ref": "planner-rewrite",
+            "n": 1
+          }
+        }
+      ]
+    },
+    {
+      "self": "https://your-domain.atlassian.net/rest/api/3/issue/10032/comment/10301",
+      "id": "10301",
+      "author": {
+        "self": "https://your-domain.atlassian.net/rest/api/3/user?accountId=712020:1a2b3c4d-app",
+        "accountId": "712020:1a2b3c4d-app",
+        "displayName": "Uncertainty Ledger",
+        "active": true,
+        "accountType": "app"
+      },
+      "body": {
+        "type": "doc",
+        "version": 1,
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "One question for the R&D credit record:"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "In PW-3: what approaches did you try before PR #2231, and how did each perform?"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Your answer is saved as dated proof for the R&D credit."
+              }
+            ]
+          }
+        ]
+      },
+      "updateAuthor": {
+        "self": "https://your-domain.atlassian.net/rest/api/3/user?accountId=712020:1a2b3c4d-app",
+        "accountId": "712020:1a2b3c4d-app",
+        "displayName": "Uncertainty Ledger",
+        "active": true,
+        "accountType": "app"
+      },
+      "created": "2026-12-09T14:01:30.000+0000",
+      "updated": "2026-12-09T14:01:30.000+0000",
+      "jsdPublic": true,
+      "properties": [
+        {
+          "key": "ul.q",
+          "value": {
+            "v": 1
+          }
+        }
+      ]
+    },
+    {
+      "self": "https://your-domain.atlassian.net/rest/api/3/issue/10032/comment/10302",
+      "id": "10302",
+      "author": {
+        "self": "https://your-domain.atlassian.net/rest/api/3/user?accountId=5d1e2f3a4b5c6d7e8f9a0b1c",
+        "accountId": "5d1e2f3a4b5c6d7e8f9a0b1c",
+        "displayName": "Judge Reviewer",
+        "active": true,
+        "accountType": "atlassian"
+      },
+      "body": {
+        "type": "doc",
+        "version": 1,
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "we tried several approaches and picked the best one"
+              }
+            ]
+          }
+        ]
+      },
+      "updateAuthor": {
+        "self": "https://your-domain.atlassian.net/rest/api/3/user?accountId=5d1e2f3a4b5c6d7e8f9a0b1c",
+        "accountId": "5d1e2f3a4b5c6d7e8f9a0b1c",
+        "displayName": "Judge Reviewer",
+        "active": true,
+        "accountType": "atlassian"
+      },
+      "created": "2026-12-09T15:10:00.000+0000",
+      "updated": "2026-12-09T15:10:00.000+0000",
+      "jsdPublic": true,
+      "properties": []
+    }
+  ],
+  "maxResults": 100,
+  "startAt": 0,
+  "total": 3
+}
