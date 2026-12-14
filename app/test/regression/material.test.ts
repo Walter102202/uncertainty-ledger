@@ -42,7 +42,7 @@ describe('suiteCases', () => {
     }
   });
 
-  it('sample: the 5 sample data expectations, with the epics expectations.ts builds', () => {
+  it('sample: the 6 sample data expectations, with the epics expectations.ts builds', () => {
     const cases = suiteCases('sample');
     const source = sampleRegressionCases();
     expect(cases.map((c) => c.name)).toEqual(source.map((s) => s.name));

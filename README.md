@@ -2,7 +2,11 @@
 
 A Jira app for the US R&D tax credit, built on Atlassian Forge for Codegeist 2026.
 
+[![Tests](https://github.com/Walter102202/uncertainty-ledger/actions/workflows/test.yml/badge.svg)](https://github.com/Walter102202/uncertainty-ledger/actions/workflows/test.yml)
+
 **Demo video (4:25):** [youtu.be/csCTVGyqG3o](https://youtu.be/csCTVGyqG3o)
+
+![Uncertainty Ledger in one picture: an engineer's comment "tried a few things", the app's question in the ticket, a pull request linked through Teamwork Graph, the engineer's answer and the result Proof on file, each entry with its SHA-256 hash](docs/images/overview.jpg)
 
 ## The problem
 
@@ -34,6 +38,12 @@ When an engineer comments on a ticket or moves it, the app reads the whole epic.
 | Finance has to report spending by business component. | Drafts the Section G table: one row per epic, wages from the hours logged in Jira times the rates finance enters, sorted by amount, with the running total and the 80% line. Every amount opens its tickets. Finance freezes the year and exports a CSV. |
 | Finance and tech leads don't read every ticket. | A Rovo agent answers "What would the IRS ask about this work?" for any ticket or epic, from the ledger. |
 
+![The app's question in a Jira ticket, quoting the engineer's words "tried a few things, the obvious ones didn't help much", next to the Uncertainty Ledger block marked Needs an answer](docs/images/question-in-the-ticket.jpg)
+
+![The Uncertainty Ledger block marked Proof on file and saved to the ledger, with an exact quote, ticket and date for each of the four IRS tests](docs/images/proof-on-file.jpg)
+
+![The Section G tab: one row per business component with wages in columns 50 to 53, the cumulative share crossing 80%, the epics not claimed, and the Freeze and Export CSV buttons](docs/images/section-g.jpg)
+
 **What it doesn't do.** It never writes the engineer's answer: it asks and quotes. It doesn't decide whether work qualifies under the law: the tech lead confirms each component and the advisor reviews. It doesn't file the claim or compute the credit, and it ships with US rules only. The hash chain makes later changes visible, not impossible.
 
 ## How it works
@@ -58,6 +68,8 @@ flowchart LR
 - **Every prompt or model change is tested first.** It runs against 10 frozen cases and ships only at 10 of 10 with no false alarm.
 - **Arithmetic is plain code, never the model:** summing hours, multiplying by rates, sorting, the 80% line and freezing the year.
 - **Built with** Forge UI Kit (a block in the ticket, a global page and an admin page), Jira triggers, Forge async events, Forge SQL, the Teamwork Graph API (as the user) and a Rovo agent with two read-only actions. 1,415 automated tests (Vitest).
+
+How the code is organized, and why: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## Try it
 
@@ -86,7 +98,7 @@ npm run typecheck
 npm test
 ```
 
-1,415 tests run with no setup. Another 112 run against MySQL 8 when a local test database is up; the command is at the top of `app/test/adapters/forgeStore.mysql.test.ts`.
+1,415 tests run with no setup. Another 112 run against MySQL 8 when a local test database is up; the command is at the top of `app/test/adapters/forgeStore.mysql.test.ts`. [GitHub Actions](https://github.com/Walter102202/uncertainty-ledger/actions/workflows/test.yml) runs the typecheck and all 1,527 tests on every push, with MySQL 8 as a service.
 
 To deploy your own copy, install the [Forge CLI](https://developer.atlassian.com/platform/forge/getting-started/) and run `forge register` in `app/` to get your own app ID, then `forge deploy` and `forge install`.
 

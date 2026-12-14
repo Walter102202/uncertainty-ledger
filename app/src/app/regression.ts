@@ -1,5 +1,5 @@
 // The regression inside Forge, and diagnostics. Checks the release bar: 3 runs in a row with 10 of 10
-// and zero false alarms, with the fixed model, plus the 3 adversarial cases and the 5 sample data expectations.
+// and zero false alarms, with the fixed model, plus the 3 adversarial cases and the 6 sample data expectations.
 //
 // startRegression creates a job and queues one item per case and run, 6 per minute (Forge LLM's tokens per
 // minute), in parallel batches so as not to exceed the resolver's 25 s. Only one regression at a time, with no races: each
