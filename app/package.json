@@ -1,6 +1,6 @@
 {
   "name": "uncertainty-ledger",
-  "version": "0.1.0",
+  "version": "2.3.0",
   "private": true,
   "type": "module",
   "description": "Jira app that keeps R&D tax credit proof written while the team works",

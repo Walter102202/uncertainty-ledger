@@ -14,10 +14,10 @@ import type { FrozenCase, Verdict } from '../../../src/core/types';
 const app = join(__dirname, '..', '..', '..');
 // The model outputs of the two precheck runs of 2026-12-08 (prompt v2), one JSON per case and model.
 const PRECHECK = join(__dirname, 'fixtures', 'precheck-v2');
-const RUNS = ['corrida-2', 'corrida-3'];
+const RUNS = ['run-2', 'run-3'];
 // Outputs the runner wrote with broken JSON (not caused by the function or the verifier): they count as a failure in
 // the precheck, and here it is only checked that they are still broken. The rerun is saved with that run.
-const BROKEN_JSON = ['corrida-3/haiku/adv-01'];
+const BROKEN_JSON = ['run-3/haiku/adv-01'];
 const sheet = JSON.parse(readFileSync(join(app, 'src', 'regression', 'sheet.json'), 'utf8')) as Record<string, string>;
 const accepted = JSON.parse(readFileSync(join(app, 'src', 'regression', 'adversarial', 'expected.json'), 'utf8')) as Record<string, Verdict[]>;
 const isExpected = (id: string, v: Verdict) => (id.startsWith('adv-') ? accepted[id]!.includes(v) : toSheetVerdict(v) === sheet[id]);
@@ -55,7 +55,7 @@ const snapshot = (id: string) => {
   return caseToSnapshot(JSON.parse(readFileSync(join(app, 'src', 'regression', dir, `${id}.json`), 'utf8')) as FrozenCase);
 };
 const answers = RUNS.flatMap((run) => {
-  const dir = join(PRECHECK, run, 'salidas');
+  const dir = join(PRECHECK, run, 'outputs');
   return readdirSync(dir).flatMap((model) =>
     readdirSync(join(dir, model))
       .filter((f) => !BROKEN_JSON.includes(`${run}/${model}/${f.replace('.json', '')}`))
@@ -70,7 +70,7 @@ describe('round trip: EVALUATION_TOOL and verifyEvaluation', () => {
     expect(answers).toHaveLength(26 * RUNS.length - BROKEN_JSON.length);
     for (const b of BROKEN_JSON) {
       const [run, model, id] = b.split('/') as [string, string, string];
-      expect(() => JSON.parse(readFileSync(join(PRECHECK, run, 'salidas', model, `${id}.json`), 'utf8'))).toThrow();
+      expect(() => JSON.parse(readFileSync(join(PRECHECK, run, 'outputs', model, `${id}.json`), 'utf8'))).toThrow();
     }
     expect(new Set(answers.map((a) => a.args['verdict']))).toEqual(new Set(['proof_on_file', 'routine', 'needs_answer']));
   });
@@ -82,7 +82,7 @@ describe('round trip: EVALUATION_TOOL and verifyEvaluation', () => {
   });
 
   it('the old camelCase shape does not match the schema and the verifier rejects it', () => {
-    const a = answers.find((x) => x.id === 'caso-08' && x.run === 'corrida-2')!.args;
+    const a = answers.find((x) => x.id === 'caso-08' && x.run === 'run-2')!.args;
     const { info_sought, issues, ...rest } = a as { info_sought: unknown; issues: { key: string; role: string; exclusion_reason: string | null }[] };
     const camel = { ...rest, infoSought: info_sought, issues: issues.map(({ exclusion_reason, ...i }) => ({ ...i, exclusionReason: exclusion_reason })) };
     expect(validate(params, camel)).toEqual(expect.arrayContaining(['$.info_sought: missing', '$.infoSought: not in the schema']));
